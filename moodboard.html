@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도락 홈 무드보드</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wan2land/d2coding/d2coding-ligature-full.css">
+<style>@font-face{font-family:"DungGeunMo";src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff") format("woff")}</style>
+<style>
+  :root{
+    --bg:#FFFFFF; --stage:#FFF4D9; --tray:#FFE7A6; --ink:#222; --soft:#6F6F6F; --line:#EFEFEF;
+    --primary:#FFD25A; --accent:#FF7A59; --green:#7BC08A; --nori:#1E1E1E; --rice:#FBF8F1;
+    --font:"Pretendard","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);color:var(--ink);background:#F6F4EF;padding:56px 32px 96px}
+  .wrap{max-width:1280px;margin:0 auto}
+  h1{font-size:56px;font-weight:300;letter-spacing:-1.5px;line-height:1.1}
+  h1 b{font-weight:800}
+  h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);font-weight:600;margin:72px 0 20px}
+  .lead{margin-top:16px;font-size:17px;color:var(--soft);max-width:640px;line-height:1.6}
+  .px{image-rendering:pixelated}
+
+  /* 1. 키워드 */
+  .keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .key{background:#fff;border-radius:28px;padding:24px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+  .key h3{font-size:22px;font-weight:800;letter-spacing:-.5px}
+  .key p{font-size:14px;color:var(--soft);line-height:1.55;margin-top:8px}
+  .key .from{font-size:12px;color:#aaa;margin-top:14px}
+
+  /* 2. 팔레트 */
+  .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px}
+  .sw{border-radius:22px;height:132px;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;font-weight:700}
+  .sw span{font-weight:400;opacity:.7}
+
+  /* 3. 표정 */
+  .faces{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .face{background:#fff;border-radius:28px;padding:20px;text-align:center}
+  .face svg{width:100%;height:88px}
+  .face b{display:block;margin-top:10px;font-size:15px}
+  .face span{font-size:12px;color:var(--soft)}
+
+  /* 4. 캐릭터 결 */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .char{background:#fff;border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:16px}
+  .char .art{height:200px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+  .char h3{font-size:18px;font-weight:800}
+  .char p{font-size:14px;color:var(--soft);line-height:1.55}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--stage);margin-right:4px}
+
+  /* 5. 시안 */
+  .concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:40px 28px;align-items:start;justify-items:center}
+  .concept{width:360px}
+  .concept h3{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:20px}
+  .concept p{font-size:14px;color:var(--soft);line-height:1.6;margin-top:6px}
+  .phone{width:360px;height:780px;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 30px 60px rgba(60,40,10,.14),0 0 0 10px #1b1b1b;}
+  .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700}
+  .tabbar{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;justify-content:space-around;align-items:center;padding-bottom:10px}
+  .tabbar i{width:22px;height:22px;border-radius:7px;background:currentColor;opacity:.18;display:block}
+  .tabbar .cam{width:52px;height:52px;border-radius:50%;opacity:1;margin-top:-18px}
+
+  /* 셀 공통 */
+  .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cell{aspect-ratio:1;border-radius:18px;position:relative;overflow:hidden}
+  .cell img.photo{width:100%;height:100%;object-fit:cover;display:block}
+  .sk{position:relative;display:inline-block}
+  .sk img{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+
+  /* A 말랑 클레이 */
+  .A{background:linear-gradient(#FFFDF7,#FFF4D9)}
+  .A .head{padding:18px 24px 0}
+  .A .brand{font-weight:800;letter-spacing:.2em;font-size:12px}
+  .A .hl{font-size:34px;font-weight:300;letter-spacing:-1px;line-height:1.15;margin-top:18px}
+  .A .hl b{font-weight:800}
+  .A .chip{display:flex;align-items:center;gap:10px;margin:18px 24px 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px;font-size:13px}
+  .A .chip .ok{margin-left:auto;width:26px;height:26px;border-radius:50%;background:#EAF6EC;color:#3C9A55;display:grid;place-items:center;font-size:13px}
+  .A .stage{margin:16px 24px 0;position:relative;height:150px}
+  .A .stage::after{content:"";position:absolute;left:10%;right:10%;bottom:4px;height:18px;border-radius:50%;background:radial-gradient(rgba(120,90,30,.18),transparent 70%)}
+  .A .arc{position:absolute;left:8%;right:8%;top:10px;height:60px;border:1.5px dashed #F2C56B;border-bottom:0;border-radius:200px 200px 0 0}
+  .A .trio{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:6px;z-index:1}
+  .A .grid9{margin:8px 24px 0}
+  .A .cell{background:#fff;box-shadow:0 4px 14px rgba(120,90,30,.08)}
+  .A .cta{position:absolute;left:24px;right:24px;bottom:84px;height:52px;border-radius:999px;background:#1E1E1E;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px}
+  .A .tabbar{background:#fff;color:#222}
+  .A .tabbar .cam{background:var(--primary)}
+
+  /* B 빼꼼 뚜껑 */
+  .B{background:#141414;color:#fff}
+  .B .top{background:#FFF1D2;color:#141414;padding:6px 24px 34px;position:relative}
+  .B .eyes{display:flex;gap:6px;margin-top:10px}
+  .B .eyes i{width:22px;height:22px;border-radius:50%;border:3px solid #141414;background:#fff;position:relative;display:block}
+  .B .eyes i::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#141414;right:2px;top:3px}
+  .B .hl{font-size:34px;font-weight:300;line-height:1.1;letter-spacing:-1px;margin-top:10px}
+  .B .hl b{font-weight:800}
+  .B .scallop{position:absolute;left:0;right:0;bottom:-15px;height:15px;background:radial-gradient(circle at 15px 0,#FFF1D2 14.5px,transparent 15px) 0 0/30px 30px repeat-x}
+  .B .lid{margin:64px 22px 0;position:relative}
+  .B .peek{position:absolute;left:50%;transform:translateX(-50%);top:-58px;z-index:0}
+  .B .hands{position:absolute;top:-6px;left:0;right:0;display:flex;justify-content:center;gap:76px;z-index:2}
+  .B .hands i{width:16px;height:12px;border-radius:6px 6px 3px 3px;background:#FFFBF2;border:2px solid #141414;display:block}
+  .B .card{position:relative;z-index:1;background:#FFF8E8;color:#141414;border-radius:30px;padding:16px;display:flex;gap:12px;align-items:center}
+  .B .card .av{width:52px;height:52px;border-radius:16px;background:var(--primary);display:grid;place-items:center;flex:none;overflow:hidden}
+  .B .card b{font-size:15px}
+  .B .card small{display:block;font-size:12px;color:#7a7364;margin-top:2px}
+  .B .card time{margin-left:auto;font-size:11px;color:#a59d8c;align-self:flex-start}
+  .B .stack1,.B .stack2{height:16px;margin:0 auto;border-radius:0 0 26px 26px}
+  .B .stack1{width:92%;background:#E6DCC4}
+  .B .stack2{width:80%;background:#CBBE9F}
+  .B .grid9{margin:22px 22px 0}
+  .B .cell{background:#232323;border:1px solid #2e2e2e}
+  .B .cell.lidc{background:#FFD25A}
+  .B .tabbar{background:#141414;color:#fff}
+  .B .tabbar .cam{background:var(--primary)}
+
+  /* C 반찬 친구들 낙서 */
+  .C{background:#fff}
+  .C .head{padding:14px 24px 0;display:flex;justify-content:space-between;align-items:center}
+  .C .boxname{font-weight:800;font-size:17px}
+  .C .pill{border:2.5px solid #1E1E1E;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+  .C .hl{padding:16px 24px 0;font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.15}
+  .C .hl em{font-style:normal;background:linear-gradient(transparent 58%,#FFE7A6 58%)}
+  .C .doodles{height:120px;margin:6px 16px 0;position:relative}
+  .C .doodles svg{position:absolute}
+  .C .tray{margin:4px 20px 0;border:3px solid #1E1E1E;border-radius:30px;padding:10px;background:#FFFCF4}
+  .C .cell{border:2.5px solid #1E1E1E;border-radius:16px;background:#fff}
+  .C .cell .lbl{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:800;background:#fff;border:2px solid #1E1E1E;border-radius:999px;padding:1px 6px}
+  .C .tabbar{background:#fff;color:#1E1E1E;border-top:2.5px solid #1E1E1E}
+  .C .tabbar .cam{background:var(--primary);border:2.5px solid #1E1E1E}
+
+
+  /* D 선 굵은 하드섀도 */
+  .D{background:#FAFAF7}
+  .D .head{padding:10px 22px 0;display:flex;justify-content:space-between;align-items:flex-end}
+  .D .date{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:#666}
+  .D .logo{font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1}
+  .D .combo{display:inline-flex;align-items:center;gap:4px;margin-top:8px;background:#1E1E1E;color:#FFD25A;font-family:ui-monospace,Menlo,monospace;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px;box-shadow:0 0 0 2px #FFD25A55}
+  .D .icons{display:flex;gap:6px}
+  .D .icons i{width:34px;height:34px;border-radius:12px;background:#fff;border:2px solid #1E1E1E;display:block}
+  .D .week{display:flex;justify-content:space-between;padding:14px 22px 0}
+  .D .day{text-align:center;font-size:10px;color:#888}
+  .D .day b{display:grid;place-items:center;width:34px;height:34px;margin-top:4px;border-radius:50%;border:2px solid #1E1E1E;font-size:12px;color:#1E1E1E;background:linear-gradient(transparent var(--f),#FFD25A var(--f))}
+  .D .day.today b{outline:2px solid #1E1E1E;outline-offset:2px}
+  .D .sec{margin:18px 18px 0;position:relative;border:2.5px solid #1E1E1E;border-radius:22px;background:#fff;box-shadow:4px 5px 0 #1E1E1E;padding:20px 10px 10px}
+  .D .sec .lab{position:absolute;top:-12px;left:16px;background:#FAFAF7;padding:0 6px;font-weight:900;font-size:15px}
+  .D .sec .lab span{font-weight:500;font-size:11px;color:#888;margin-left:4px}
+  .D .grid9{gap:0;border-top:1.5px solid #1E1E1E;border-left:1.5px solid #1E1E1E;border-radius:12px;overflow:hidden}
+  .D .cell{border-radius:0;border-right:1.5px solid #1E1E1E;border-bottom:1.5px solid #1E1E1E;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:6px}
+  .D .cell .nm{position:absolute;top:6px;left:0;right:0;text-align:center;font-size:10px;font-weight:700}
+  .D .cell .chk{position:absolute;right:6px;top:22px;width:20px;height:20px;border-radius:6px;background:#1E1E1E;color:#fff;font-size:11px;display:grid;place-items:center;transform:rotate(-8deg);z-index:2}
+  .D .cell .ph{width:62%;aspect-ratio:1;border-radius:10px;border:1.5px solid #1E1E1E;overflow:hidden}
+  .D .cell .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .D .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 18px 0}
+  .D .stat{border:2.5px solid #1E1E1E;border-radius:16px;background:#fff;box-shadow:3px 4px 0 #1E1E1E;padding:8px 10px;font-size:11px;font-weight:700}
+  .D .stat b{display:block;font-size:20px;font-weight:900;text-align:right}
+  .D .tabbar{background:#FAFAF7;color:#1E1E1E}
+  .D .tabbar .cam{background:#FFD25A;border:2.5px solid #1E1E1E;box-shadow:3px 4px 0 #1E1E1E}
+
+  /* 08 섞은 바리에이션 공통 */
+  .M{background:#FAFAF7}
+  .M .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .M .hl{font-size:30px;font-weight:300;letter-spacing:-1px;line-height:1.12}
+  .M .hl b{font-weight:900}
+  .M .combo{display:inline-flex;align-items:center;gap:4px;background:#1E1E1E;color:#FFD25A;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
+  .M .box{position:relative;border:2.5px solid #1E1E1E;border-radius:24px;background:#fff;box-shadow:4px 5px 0 #1E1E1E;padding:20px 10px 10px}
+  .M .box .lab{position:absolute;top:-12px;left:16px;padding:0 6px;font-weight:900;font-size:15px}
+  .M .box .lab span{font-weight:500;font-size:11px;color:#888;margin-left:4px}
+  .M .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .M .t{aspect-ratio:1;border:2px solid #1E1E1E;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;background:#fff}
+  .M .t img.f{width:100%;height:100%;object-fit:cover;display:block}
+  .M .t .nm{position:absolute;left:5px;bottom:5px;font-size:10px;font-weight:800;background:#fff;border:2px solid #1E1E1E;border-radius:999px;padding:0 6px;line-height:16px}
+  .M .t .ck{position:absolute;right:5px;top:5px;width:20px;height:20px;border-radius:6px;background:#1E1E1E;color:#fff;font-size:11px;display:grid;place-items:center;transform:rotate(-8deg)}
+  .M .t.empty{border-style:dashed;background:transparent}
+  .M .hands{position:absolute;left:0;right:0;display:flex;justify-content:center;z-index:3}
+  .M .hands i{width:15px;height:11px;border-radius:6px 6px 3px 3px;background:#fff;border:2.5px solid #1E1E1E;display:block}
+  .M .cta{height:50px;border-radius:999px;background:#1E1E1E;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:15px;box-shadow:3px 4px 0 #FFD25A}
+  .M .tabbar{background:#fff;color:#1E1E1E;border-top:2px solid #1E1E1E}
+  .M .tabbar .cam{background:#FFD25A;border:2.5px solid #1E1E1E;box-shadow:2px 3px 0 #1E1E1E}
+  .M .week{display:flex;justify-content:space-between}
+  .M .day{text-align:center;font-size:10px;color:#888}
+  .M .day b{display:grid;place-items:center;width:32px;height:32px;margin-top:3px;border-radius:50%;border:2px solid #1E1E1E;font-size:12px;color:#1E1E1E;background:linear-gradient(transparent var(--f),#FFD25A var(--f))}
+  .M .day.today b{outline:2px solid #1E1E1E;outline-offset:2px}
+
+  /* M1 */
+  .M1{background:linear-gradient(#FFFDF7 0,#FFF4D9 60%,#FFF4D9)}
+  .M1 .head{padding:8px 22px 0;display:flex;justify-content:space-between;align-items:flex-start}
+  .M1 .week{padding:14px 22px 0}
+  .M1 .box{margin:34px 18px 0}
+  .M1 .peek{position:absolute;right:26px;top:-56px;z-index:1}
+  .M1 .hands{top:-9px;left:auto;right:36px;gap:34px}
+  .M1 .lab{background:linear-gradient(#FFF7E6,#FFF4D9)}
+  .M1 .friends{position:absolute;bottom:-26px;left:-14px;z-index:4}
+  .M1 .cta{margin:22px 18px 0}
+
+  /* M2 */
+  .M2 .top{background:#FFD25A;padding:0 22px 30px;position:relative}
+  .M2 .scallop{position:absolute;left:0;right:0;bottom:-15px;height:15px;background:radial-gradient(circle at 15px 0,#FFD25A 14.5px,transparent 15px) 0 0/30px 30px repeat-x}
+  .M2 .goog{display:flex;gap:4px;margin:4px 0 6px}
+  .M2 .goog i{width:20px;height:20px;border-radius:50%;border:2.5px solid #1E1E1E;background:#fff;position:relative;display:block}
+  .M2 .goog i::after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:#1E1E1E;right:2px;top:2px}
+  .M2 .lid{margin:64px 18px 0;position:relative}
+  .M2 .peek{position:absolute;left:50%;transform:translateX(-50%);top:-74px;z-index:0}
+  .M2 .hands{top:-8px;gap:42px}
+  .M2 .card{position:relative;z-index:1;background:#FFF8E8;border:2.5px solid #1E1E1E;border-radius:22px;box-shadow:4px 5px 0 #1E1E1E;padding:12px;display:flex;gap:12px;align-items:center}
+  .M2 .card .av{width:50px;height:50px;border-radius:14px;border:2px solid #1E1E1E;overflow:hidden;flex:none}
+  .M2 .card .av img{width:100%;height:100%;object-fit:cover}
+  .M2 .card b{font-size:14px}
+  .M2 .card small{display:block;font-size:11px;color:#7a7364;margin-top:2px}
+  .M2 .card time{margin-left:auto;font-size:10px;color:#a59d8c;align-self:flex-start}
+  .M2 .st1,.M2 .st2{margin:0 auto;border:2.5px solid #1E1E1E;border-top:0;border-radius:0 0 20px 20px;height:12px}
+  .M2 .st1{width:90%;background:#FFE7A6}.M2 .st2{width:78%;background:#FFD25A}
+  .M2 .box{margin:18px 18px 0}
+  .M2 .g9{gap:5px}
+  .M2 .t{aspect-ratio:1/.9}
+  .M2 .lab{background:#FAFAF7}
+
+  /* M3 */
+  .M3{background:#fff}
+  .M3 .head{padding:8px 22px 0;display:flex;justify-content:space-between;align-items:center}
+  .M3 .boxname{font-weight:900;font-size:17px}
+  .M3 .pill{border:2.5px solid #1E1E1E;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800;box-shadow:2px 3px 0 #1E1E1E}
+  .M3 .stage{margin:14px 18px 0;height:170px;border-radius:28px;background:linear-gradient(#FFFDF7,#FFF4D9);border:2.5px solid #1E1E1E;position:relative;overflow:hidden}
+  .M3 .stage .bub{position:absolute;left:14px;top:12px;background:#fff;border:2px solid #1E1E1E;border-radius:14px;padding:5px 10px;font-size:12px;font-weight:800}
+  .M3 .stage .arc{position:absolute;left:12%;right:12%;top:46px;height:50px;border:1.5px dashed #F2B544;border-bottom:0;border-radius:200px 200px 0 0}
+  .M3 .line{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:2px}
+  .M3 .nori{display:flex;gap:6px;margin:12px 18px 0;align-items:center}
+  .M3 .nori .lbl{font-size:11px;font-weight:800;margin-right:2px}
+  .M3 .nori .o{border:2px solid #1E1E1E;border-radius:12px;padding:2px 4px;background:#fff;display:grid;place-items:center}
+  .M3 .nori .o.on{background:#FFD25A;box-shadow:2px 3px 0 #1E1E1E}
+  .M3 .box{margin:22px 18px 0}
+  .M3 .lab{background:#fff}
+
+  .varnote{font-size:13px;color:var(--soft);margin-top:8px;line-height:1.6}
+  .varnote b{color:var(--ink)}
+  .parts{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;background:#fff;border-radius:28px;padding:24px 28px}
+  .parts figure{text-align:center;font-size:12px;font-weight:700;color:#555}
+  .parts figcaption{margin-top:6px}
+
+  /* 09 심플 낙서 */
+  .S{background:#FFFDF8}
+  .S .head{padding:6px 22px 0}
+  .S .row{display:flex;justify-content:space-between;align-items:center}
+  .S .boxname{font-weight:900;font-size:16px}
+  .S .date{font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#999}
+  .S .hl{font-size:30px;font-weight:300;letter-spacing:-1px;line-height:1.12;margin-top:18px}
+  .S .hl b{font-weight:900}
+  .S .box{position:relative;margin:92px 20px 0;border:3px solid #1E1E1E;border-radius:26px;background:#fff;box-shadow:4px 5px 0 #1E1E1E;padding:12px}
+  .S .me{position:absolute;left:50%;transform:translateX(-50%);top:-96px;z-index:1}
+  .S .hands{position:absolute;left:0;right:0;top:-9px;display:flex;justify-content:center;gap:40px;z-index:3}
+  .S .hands i{width:15px;height:11px;border-radius:6px 6px 3px 3px;background:#fff;border:3px solid #1E1E1E;display:block}
+  .S .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;position:relative;z-index:2}
+  .S .t{aspect-ratio:1;border:2.5px solid #1E1E1E;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;background:#fff}
+  .S .t img{width:100%;height:100%;object-fit:cover;display:block}
+  .S .t .nm{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10px;font-weight:800}
+  .S .t.ph .nm{left:5px;right:auto;bottom:5px;background:#fff;border:2px solid #1E1E1E;border-radius:999px;padding:0 6px;line-height:15px}
+  .S .t.empty{border-style:dashed;border-color:#C9C4B8}
+  .S .tabbar{background:#FFFDF8;color:#1E1E1E;border-top:2.5px solid #1E1E1E}
+  .S .tabbar .cam{background:#FFD25A;border:2.5px solid #1E1E1E}
+  .S .buddy{position:absolute;z-index:4}
+  .S.dressed .box{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23FFE3DC'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23FFE3DC'/%3E%3C/svg%3E")}
+  .S .sticker{position:absolute;z-index:3;font-size:0}
+
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+  .slot{background:#fff;border-radius:28px;padding:22px}
+  .slot h3{font-size:17px;font-weight:900}
+  .slot h3 small{font-size:11px;font-weight:700;margin-left:6px;padding:2px 8px;border-radius:999px;background:#F2F2F2;color:#666}
+  .slot h3 small.new{background:#FFD25A;color:#1E1E1E}
+  .slot p{font-size:13px;color:var(--soft);margin-top:4px;line-height:1.5}
+  .slot .its{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .it{width:84px;text-align:center;font-size:11px;font-weight:700}
+  .it .card{height:92px;border:1px solid #3a3a3a;border-radius:16px;display:grid;place-items:center;background:#FFFDF8;overflow:hidden}
+  .it .rar{display:block;font-size:10px;font-weight:600;color:#999;margin-top:1px}
+  .it.special .card{background:#FFF4D9}
+
+  /* 10 M2 + 퍼즐 다이어리 */
+  .P{background:#FFFDF8}
+  .P .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .P .top{background:#FFD25A;padding:0 22px 26px;position:relative}
+  .P .scallop{position:absolute;left:0;right:0;bottom:-15px;height:15px;background:radial-gradient(circle at 15px 0,#FFD25A 14.5px,transparent 15px) 0 0/30px 30px repeat-x}
+  .P .date{font-size:26px;font-weight:500;letter-spacing:-.5px;margin-top:4px}
+  .P .combo{display:inline-flex;gap:4px;align-items:center;margin-top:8px;background:#1E1E1E;color:#FFD25A;font-size:11px;font-weight:700;border-radius:999px;padding:4px 11px}
+  .P .ib{position:absolute;right:22px;top:52px;display:flex;gap:8px}
+  .P .ib i{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #1E1E1E;display:block}
+  .P .lid{margin:70px 20px 0;position:relative}
+  .P .peek{position:absolute;left:50%;transform:translateX(-50%);top:-70px;z-index:0}
+  .P .hands{position:absolute;left:0;right:0;top:-9px;display:flex;justify-content:center;gap:40px;z-index:3}
+  .P .hands i{width:15px;height:11px;border-radius:6px 6px 3px 3px;background:#fff;border:3px solid #1E1E1E;display:block}
+  .P .card{position:relative;z-index:1;background:#fff;border:2.5px solid #1E1E1E;border-radius:22px;box-shadow:4px 5px 0 #1E1E1E;padding:12px;display:flex;gap:12px;align-items:center}
+  .P .card .av{width:48px;height:48px;border-radius:14px;border:2px solid #1E1E1E;overflow:hidden;flex:none}
+  .P .card .av img{width:100%;height:100%;object-fit:cover}
+  .P .card b{font-size:14px}.P .card small{display:block;font-size:11px;color:#888;margin-top:2px}
+  .P .card time{margin-left:auto;font-size:10px;color:#aaa;align-self:flex-start}
+  .P .st1,.P .st2{margin:0 auto;border:2.5px solid #1E1E1E;border-top:0;border-radius:0 0 20px 20px;height:11px}
+  .P .st1{width:90%;background:#FFE7A6}.P .st2{width:78%;background:#FFD25A}
+  .P .cap{font-size:10px;letter-spacing:.18em;color:#999;margin:22px 22px 8px}
+  .P .g9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 20px}
+  .P .t{aspect-ratio:1/.86;border:2.5px solid #1E1E1E;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;background:#fff}
+  .P .t img{width:100%;height:100%;object-fit:cover}
+  .P .t .nm{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:10px;font-weight:800}
+  .P .t.ph .nm{left:5px;right:auto;background:#fff;border:2px solid #1E1E1E;border-radius:999px;padding:0 6px;line-height:15px}
+  .P .t.empty{border-style:dashed;border-color:#C9C4B8}
+  .P .seg{position:absolute;left:50%;transform:translateX(-50%);bottom:84px;display:flex;background:#fff;border:2.5px solid #1E1E1E;border-radius:999px;padding:3px;box-shadow:3px 4px 0 #1E1E1E;font-size:12px;font-weight:700;z-index:5}
+  .P .seg span{white-space:nowrap;padding:6px 14px;border-radius:999px;color:#999}.P .seg span.on{background:#1E1E1E;color:#fff}
+  .P .tabbar{background:#FFFDF8;color:#1E1E1E;border-top:2.5px solid #1E1E1E}
+  .P .tabbar .cam{background:#FFD25A;border:2.5px solid #1E1E1E}
+  .P .note2{position:absolute;font-size:11px;line-height:1.3;color:#444;z-index:6}
+  /* S4 올리기 */
+  .P .bk{padding:4px 22px 0;display:flex;justify-content:space-between;align-items:center}
+  .P .bk i{width:36px;height:36px;border-radius:50%;background:#fff;border:2.5px solid #1E1E1E;display:block}
+  .P .photo{margin:14px 20px 0;border:2.5px solid #1E1E1E;border-radius:24px;overflow:hidden;box-shadow:4px 5px 0 #1E1E1E;height:200px;position:relative}
+  .P .photo img{width:100%;height:100%;object-fit:cover}
+  .P .grade{position:absolute;right:10px;top:10px;background:#7BC08A;border:2px solid #1E1E1E;border-radius:999px;font-size:11px;font-weight:800;padding:2px 10px}
+  .P .chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 20px}
+  .P .chips span{border:2px solid #1E1E1E;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:#fff}
+  .P .sent{margin:0 20px;font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.3}
+  .P .cnt{margin:4px 20px 0;text-align:right;font-size:11px;color:#bbb}
+  .P .vis{display:flex;margin:0 20px;border:2.5px solid #1E1E1E;border-radius:16px;overflow:hidden;font-size:13px;font-weight:800}
+  .P .vis span{flex:1;text-align:center;padding:9px 0;border-right:2px solid #1E1E1E}.P .vis span:last-child{border:0}.P .vis span.on{background:#FFD25A}
+  .P .lock{position:absolute;left:20px;right:20px;bottom:46px;height:52px;border-radius:999px;background:#1E1E1E;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:3px 4px 0 #FFD25A}
+  .P .after{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:11px;color:#aaa}
+
+  /* 11 얇은 선 */
+  .T{background:#fff;--l:1px solid #3a3a3a}
+  .T .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .T .top{background:#FFD25A;padding:0 22px 24px;position:relative}
+  .T .scallop{position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 12px 0,#FFD25A 11.5px,transparent 12px) 0 0/24px 24px repeat-x}
+  .T .date{font-size:12px;letter-spacing:.06em;margin-top:2px}
+  .T .title{font-size:26px;font-weight:900;letter-spacing:-.5px;margin-top:2px}
+  .T .ib{position:absolute;right:22px;top:58px;display:flex;gap:6px}
+  .T .ib i{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.7);display:block}
+  .T .week{display:flex;justify-content:space-between;padding:22px 22px 0}
+  .T .day{text-align:center;font-size:10px;color:#999}
+  .T .day b{display:grid;place-items:center;width:30px;height:30px;margin-top:4px;border-radius:50%;border:1px solid #bbb;font-size:11px;font-weight:500;color:#222;background:linear-gradient(transparent var(--f),#FFD25A var(--f))}
+  .T .day.today b{outline:var(--l);outline-offset:2px}
+  .T .lid{margin:62px 20px 0;position:relative}
+  .T .peek{position:absolute;left:50%;transform:translateX(-50%);top:-58px;z-index:0}
+  .T .hands{position:absolute;left:0;right:0;top:-6px;display:flex;justify-content:center;gap:34px;z-index:3}
+  .T .hands i{width:11px;height:7px;border-radius:5px 5px 2px 2px;background:#fff;border:1px solid #3a3a3a;display:block}
+  .T .card{position:relative;z-index:1;background:#fff;border:var(--l);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .T .card .av{width:40px;height:40px;border-radius:10px;overflow:hidden;flex:none}
+  .T .card .av img{width:100%;height:100%;object-fit:cover}
+  .T .card b{font-size:13px}.T .card small{display:block;font-size:11px;color:#888;margin-top:1px}
+  .T .card time{margin-left:auto;font-size:10px;color:#aaa;align-self:flex-start}
+  .T .st1{margin:0 auto;width:92%;height:7px;border:var(--l);border-top:0;border-radius:0 0 12px 12px;background:#FFF4D9}
+  .T .meta{display:flex;align-items:center;gap:6px;margin:18px 20px 8px;font-size:12px}
+  .T .meta .ck{width:16px;height:16px;border:var(--l);border-radius:5px;display:grid;place-items:center;font-size:10px}
+  .T .grid{margin:0 20px;border:var(--l);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr)}
+  .T .c{aspect-ratio:1/1;position:relative;border-right:var(--l);border-bottom:var(--l);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px;overflow:hidden}
+  .T .c:nth-child(3n){border-right:0}.T .c:nth-last-child(-n+3){border-bottom:0}
+  .T .c .nm{position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;font-weight:600}
+  .T .c .ph{width:66%;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid rgba(0,0,0,.12)}
+  .T .c .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .T .c .stamp{position:absolute;right:8px;top:24px;width:18px;height:18px;border-radius:5px;background:#222;color:#fff;font-size:10px;display:grid;place-items:center;transform:rotate(-8deg)}
+  .T .c.empty .plus{color:#ccc;font-size:16px;margin-bottom:22px}
+  .T .tabbar{background:#fff;color:#222;border-top:var(--l)}
+  .T .tabbar i{width:20px;height:20px;border-radius:6px;opacity:.25}
+  .T .tabbar .cam{background:#FFD25A;border:var(--l);width:46px;height:46px;border-radius:50%;opacity:1}
+  /* S6 */
+  .T .hd{padding:4px 22px 0;display:flex;justify-content:space-between;align-items:flex-end}
+  .T .sheet{margin:14px 20px 0;border:var(--l);border-radius:18px;overflow:hidden}
+  .T .sheet .pic{height:180px;position:relative;border-bottom:var(--l)}
+  .T .sheet .pic img{width:100%;height:100%;object-fit:cover}
+  .T .sheet .grade{position:absolute;left:10px;top:10px;background:#fff;border:var(--l);border-radius:999px;font-size:11px;font-weight:700;padding:1px 9px}
+  .T .row{display:flex;border-bottom:var(--l)}.T .row:last-child{border-bottom:0}
+  .T .row .k{width:68px;flex:none;padding:10px 12px;font-size:10px;letter-spacing:.12em;color:#999;border-right:var(--l)}
+  .T .row .v{padding:9px 12px;font-size:13px;flex:1}
+  .T .row .v .ch{display:inline-block;border:var(--l);border-radius:999px;padding:1px 8px;margin:0 4px 4px 0;font-size:12px}
+  .T .line{font-size:17px;font-weight:800;line-height:1.35}
+  .T .seg3{display:flex;margin:0;border:0}
+  .T .seg3 span{flex:1;text-align:center;font-size:12px;font-weight:700;padding:3px 0;border-right:var(--l)}.T .seg3 span:last-child{border:0}.T .seg3 span.on{background:#FFD25A}
+  .T .go{position:absolute;left:20px;right:20px;bottom:40px;height:50px;border-radius:999px;background:#222;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .T .hint{position:absolute;right:24px;bottom:100px;font-size:11px;text-align:right;color:#555}
+
+  /* 12 다듬은 얇은 선 */
+  .R{background:#fff;--l:1px solid #3a3a3a;--hair:1px solid #E6E3DC;font-feature-settings:"tnum"}
+  .R .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .R .top{background:#FFD25A;padding:0 20px 22px;position:relative}
+  .R .scallop{position:absolute;left:0;right:0;bottom:-11px;height:11px;background:radial-gradient(circle at 11px 0,#FFD25A 10.5px,transparent 11px) 0 0/22px 22px repeat-x}
+  .R .date{font-size:11px;letter-spacing:.08em;color:#5c4a12}
+  .R .title{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-top:4px;display:flex;align-items:center;gap:4px}
+  .R .title small{font-size:13px;font-weight:500}
+  .R .ib{position:absolute;right:20px;bottom:24px;display:flex;gap:6px}
+  .R .ib span{width:34px;height:34px;border-radius:50%;background:#fff;border:var(--l);display:grid;place-items:center}
+  .R .ib span i{position:absolute;width:7px;height:7px;border-radius:50%;background:#FF7A59;margin:-12px 0 0 12px;border:1.5px solid #fff}
+  .R .week{display:flex;justify-content:space-between;padding:24px 20px 0}
+  .R .day{text-align:center;font-size:10px;color:#a8a39a;width:34px}
+  .R .day b{display:grid;place-items:center;width:30px;height:30px;margin:5px auto 0;border-radius:50%;border:var(--hair);font-size:11px;font-weight:600;color:#3a3a3a;background:linear-gradient(transparent var(--f),#FFE08A var(--f))}
+  .R .day.on b{border-color:#3a3a3a}
+  .R .day.today{color:#222;font-weight:700}
+  .R .day.today b{border:var(--l);outline:var(--l);outline-offset:2px}
+  .R .day.future b{color:#c9c5bc}
+  .R .lid{margin:58px 20px 0;position:relative}
+  .R .peek{position:absolute;left:50%;transform:translateX(-50%);top:-54px;z-index:0}
+  .R .hands{position:absolute;left:0;right:0;top:-5px;display:flex;justify-content:center;gap:30px;z-index:3}
+  .R .hands i{width:10px;height:7px;border-radius:5px 5px 2px 2px;background:#fff;border:var(--l);display:block}
+  .R .card{position:relative;z-index:1;background:#fff;border:var(--l);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+  .R .card .av{width:40px;height:40px;border-radius:10px;overflow:hidden;flex:none}
+  .R .card .av img{width:100%;height:100%;object-fit:cover}
+  .R .card b{font-size:13px;font-weight:700}.R .card small{display:block;font-size:11px;color:#8d887e;margin-top:2px}
+  .R .card time{margin-left:auto;font-size:10px;color:#b3aea4;align-self:flex-start}
+  .R .st1{margin:0 auto;width:92%;height:6px;border:var(--l);border-top:0;border-radius:0 0 12px 12px;background:#FFF4D9}
+  .R .meta{display:flex;align-items:center;justify-content:space-between;margin:20px 20px 8px;font-size:12px;color:#3a3a3a}
+  .R .meta .l{display:flex;align-items:center;gap:6px}
+  .R .meta .ck{width:15px;height:15px;border:var(--l);border-radius:4px;display:grid;place-items:center;font-size:9px}
+  .R .meta a{color:#8d887e;text-decoration:none;font-size:11px}
+  .R .grid{margin:0 20px;border:var(--l);border-radius:16px;overflow:hidden;display:grid;grid-template-columns:repeat(3,1fr)}
+  .R .c{aspect-ratio:1/.94;position:relative;border-right:var(--l);border-bottom:var(--l);display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 0;overflow:hidden}
+  .R .c:nth-child(3n){border-right:0}.R .c:nth-last-child(-n+3){border-bottom:0}
+  .R .c .nm{font-size:10.5px;font-weight:600;color:#3a3a3a}
+  .R .c .ph{width:70%;aspect-ratio:1;border-radius:9px;overflow:hidden;position:relative}
+  .R .c .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .R .c .stamp{position:absolute;right:-5px;top:-5px;width:17px;height:17px;border-radius:5px;background:#222;color:#fff;font-size:9px;display:grid;place-items:center;transform:rotate(-8deg);border:1.5px solid #fff}
+  .R .c .ph{overflow:visible}.R .c .ph img{border-radius:9px}
+  .R .c .wait{flex:1;display:grid;place-items:center;margin-top:-8px}
+  .R .c .tm{position:absolute;left:0;bottom:0;font-size:9px;border-top:var(--l);border-right:var(--l);border-radius:0 6px 0 0;padding:1px 5px;background:#fff;color:#6b665d}
+  .R .c.empty .wait{color:#cfcabf;font-size:15px}
+  .R .tabbar{background:#fff;border-top:var(--hair);height:74px;padding-bottom:14px;display:flex;justify-content:space-around;align-items:center}
+  .R .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#8d887e;width:52px}
+  .R .tab.on{color:#222;font-weight:700}
+  .R .tab.cam span{width:46px;height:46px;border-radius:50%;background:#FFD25A;border:var(--l);display:grid;place-items:center;margin-top:-16px}
+  /* S8 */
+  .R .hd{padding:2px 20px 0;display:flex;justify-content:space-between;align-items:center}
+  .R .round{width:34px;height:34px;border-radius:50%;border:var(--hair);display:grid;place-items:center}
+  .R .sheet{margin:10px 20px 0;border:var(--l);border-radius:18px;overflow:hidden}
+  .R .sheet .pic{height:172px;position:relative;border-bottom:var(--l)}
+  .R .sheet .pic img{width:100%;height:100%;object-fit:cover}
+  .R .sheet .grade{position:absolute;left:10px;top:10px;background:#fff;border:var(--l);border-radius:999px;font-size:11px;font-weight:700;padding:1px 9px}
+  .R .row{display:flex;border-bottom:var(--l)}.R .row:last-child{border-bottom:0}
+  .R .row .k{width:62px;flex:none;padding:11px 0 0 12px;font-size:9.5px;letter-spacing:.14em;color:#a8a39a;border-right:var(--l)}
+  .R .row .v{padding:8px 10px;font-size:13px;flex:1;min-width:0}
+  .R .row .v .ch{display:inline-block;border:var(--l);border-radius:999px;padding:1px 8px;margin:1px 3px 2px 0;font-size:11.5px}
+  .R .row .v .ch.low{border-style:dashed}
+  .R .line{font-size:15px;font-weight:700;line-height:1.4}
+  .R .cnt{float:right;font-size:9.5px;color:#c4bfb5;margin-top:4px}
+  .R .seg3{display:flex}
+  .R .seg3 span{flex:1;text-align:center;font-size:12px;font-weight:600;padding:10px 0;border-right:var(--l);color:#6b665d}.R .seg3 span:last-child{border:0}.R .seg3 span.on{background:#FFE08A;color:#222;font-weight:800}
+  .R .ai{display:flex;gap:8px;align-items:flex-end;margin:16px 20px 0}
+  .R .bub{flex:1;border:var(--l);border-radius:16px 16px 16px 4px;padding:9px 12px;font-size:12.5px;line-height:1.45;background:#FFFCF4}
+  .R .bub small{display:block;font-size:9.5px;color:#a8a39a;margin-top:4px;letter-spacing:.04em}
+  .R .go{position:absolute;left:20px;right:20px;bottom:38px;height:50px;border-radius:999px;background:#222;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+  .R .go em{font-style:normal;font-size:11px;font-weight:500;color:#FFD25A;font-family:ui-monospace,Menlo,monospace}
+  .R .keep{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;color:#a8a39a}
+
+  /* 13 내 삼김이 홈 (중간 굵기) */
+  .H{background:#FFFDF8;--l:1.75px solid #222;--hair:1.25px solid #DDD8CE}
+  .H .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .H .hd{padding:4px 20px 0;display:flex;justify-content:space-between;align-items:center}
+  .H .date{font-size:11px;letter-spacing:.08em;color:#8d887e}
+  .H .streak{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:11px;font-weight:700;border:var(--l);border-radius:999px;padding:2px 9px;background:#fff}
+  .H .ib{display:flex;gap:6px}
+  .H .ib span{width:36px;height:36px;border-radius:50%;background:#fff;border:var(--l);display:grid;place-items:center;position:relative}
+  .H .ib span i{position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:#FF7A59;border:1.5px solid #fff}
+  .H .stage{margin:14px 20px 0;height:288px;border:var(--l);border-radius:28px;position:relative;overflow:hidden;background:#FFF4D9 radial-gradient(#FFE7A6 1.6px,transparent 2px) 0 0/18px 18px}
+  .H .stage .floor{position:absolute;left:0;right:0;bottom:0;height:70px;background:#FFE7A6;border-top:var(--l)}
+  .H .stage .me{position:absolute;left:50%;bottom:34px;transform:translateX(-50%)}
+  .H .stage .bud{position:absolute;right:46px;bottom:40px}
+  .H .stage .bub{position:absolute;left:16px;top:16px;max-width:170px;background:#fff;border:var(--l);border-radius:16px 16px 16px 4px;padding:8px 11px;font-size:12.5px;font-weight:600;line-height:1.4}
+  .H .stage .tag{position:absolute;right:14px;top:14px;font-size:11px;font-weight:700;background:#fff;border:var(--l);border-radius:999px;padding:2px 10px}
+  .H .stage .name{position:absolute;left:16px;bottom:14px;font-size:13px;font-weight:800}
+  .H .stage .name small{font-weight:500;color:#6b665d;margin-left:4px;font-size:11px}
+  .H .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 20px 0}
+  .H .q{border:var(--l);border-radius:18px;background:#fff;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11.5px;font-weight:700;position:relative}
+  .H .q.hot{background:#FFD25A}
+  .H .q .n{position:absolute;right:-5px;top:-6px;min-width:20px;height:20px;border-radius:999px;background:#FF7A59;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center;border:2px solid #FFFDF8;padding:0 5px}
+  .H .entry{margin:14px 20px 0;border:var(--l);border-radius:22px;background:#fff;display:flex;align-items:center;gap:12px;padding:12px 14px;box-shadow:0 3px 0 #222}
+  .H .mini{display:grid;grid-template-columns:repeat(3,16px);gap:2px;flex:none;padding:3px;border:var(--l);border-radius:8px}
+  .H .mini i{width:16px;height:16px;border-radius:3px;background:#EEE9DE;display:block;background-size:cover;background-position:center}
+  .H .entry b{font-size:15px;font-weight:800;display:block}
+  .H .entry small{font-size:11.5px;color:#6b665d}
+  .H .entry .go{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#222;display:grid;place-items:center}
+  .H .entry .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FF7A59;margin-right:4px;vertical-align:1px}
+  .H .tabbar{background:#fff;border-top:var(--hair);height:74px;padding-bottom:14px;display:flex;justify-content:space-around;align-items:center}
+  .H .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#8d887e;width:52px}
+  .H .tab.on{color:#222;font-weight:800}
+  .H .tab.cam span{width:48px;height:48px;border-radius:50%;background:#FFD25A;border:var(--l);display:grid;place-items:center;margin-top:-16px}
+  /* 도시락통 화면 = R 레이아웃 + 중간 굵기 */
+  .R.Md{--l:1.75px solid #222;--hair:1.25px solid #DDD8CE}
+  .R.Md .hands i{border-width:1.75px}
+  .R.Md .bk{position:absolute;left:20px;top:52px;width:34px;height:34px;border-radius:50%;background:#fff;border:var(--l);display:grid;place-items:center}
+  .R.Md .top{padding-left:66px}
+
+  /* 13 아이디 */
+  .N{background:#FFFDF8;--l:1.75px solid #222}
+  .N .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+  .N .prog{display:flex;gap:5px;padding:10px 24px 0}
+  .N .prog i{flex:1;height:4px;border-radius:2px;background:#E8E3D8;display:block}.N .prog i.on{background:#222}
+  .N h4{font-size:28px;font-weight:300;letter-spacing:-.8px;line-height:1.2;margin:34px 24px 0}
+  .N h4 b{font-weight:900}
+  .N .sub{font-size:13px;color:#8d887e;margin:10px 24px 0;line-height:1.5}
+  .N .preview{margin:26px auto 0;width:180px;text-align:center;position:relative}
+  .N .badge{display:inline-block;margin-top:6px;font-size:13px;font-weight:800;background:#fff;border:var(--l);border-radius:999px;padding:3px 12px}
+  .N .field{margin:26px 24px 0;border:var(--l);border-radius:18px;background:#fff;display:flex;align-items:center;height:56px;padding:0 14px;gap:4px;font-size:18px}
+  .N .field .at{font-weight:800;color:#222}
+  .N .field .val{font-weight:700;letter-spacing:.01em}
+  .N .field .caret{width:2px;height:22px;background:#222;margin-left:1px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .N .field .ok{margin-left:auto;width:24px;height:24px;border-radius:50%;background:#7BC08A;border:var(--l);display:grid;place-items:center;font-size:12px;font-weight:900}
+  .N .msg{margin:8px 26px 0;font-size:12px;color:#3C9A55;font-weight:700}
+  .N .rule{margin:4px 26px 0;font-size:11px;color:#a8a39a}
+  .N .sugg{display:flex;flex-wrap:wrap;gap:6px;margin:16px 24px 0}
+  .N .sugg span{border:var(--l);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#fff}
+  .N .cta{position:absolute;left:24px;right:24px;bottom:42px;height:54px;border-radius:999px;background:#222;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+  /* 14 찰리와 걷기 결 */
+  .C2{background:#fff;color:#111}
+  .C2 .mono{font-family:"DungGeunMo",ui-monospace,"SF Mono",Menlo,monospace}
+  .C2 .hud{display:flex;justify-content:space-between;align-items:center;padding:10px 24px 0;font-size:20px}
+  .C2 .hud span{display:flex;align-items:center;gap:8px}
+  .C2 .count{text-align:center;margin-top:46px;font-size:19px;letter-spacing:.02em}
+  .C2 .count em{font-style:normal;color:#aaa}
+  .C2 .count .q{display:inline-grid;place-items:center;width:18px;height:18px;border:1.5px solid #aaa;border-radius:50%;font-size:11px;color:#aaa;vertical-align:2px;margin-left:4px}
+  .C2 .bar{margin:18px 34px 0;font-size:22px;display:flex;align-items:center;gap:4px}
+  .C2 .bar b{display:inline-block;height:18px;background:#111}
+  .C2 .stage{height:300px;display:grid;place-items:end center;margin-top:24px}
+  .C2 .line{text-align:center;font-size:17px;margin-top:22px}
+  .C2 .pills{position:absolute;left:0;right:0;bottom:92px;display:flex;justify-content:center;gap:8px;padding:0 14px}
+  .C2 .pill{border:2px solid #111;border-radius:16px;padding:9px 12px;font-size:13.5px;font-weight:700;display:flex;align-items:center;gap:6px;background:#fff;white-space:nowrap}
+  .C2 .pill.hot{background:#FFD25A}
+  .C2 .tabbar{background:#fff;border-top:1px solid #F0F0F0;height:76px;padding-bottom:14px;display:flex;justify-content:space-around;align-items:center}
+  /* 도시락통 */
+  .C2 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 20px 0}
+  .C2 .sq{width:44px;height:44px;border-radius:14px;background:#F4F4F4;display:grid;place-items:center;font-size:20px;color:#777}
+  .C2 .sq2{height:40px;border:1.5px solid #E4E4E4;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:6px;font-size:13px;color:#555}
+  .C2 .bname{text-align:center;font-size:17px;font-weight:800;margin-top:6px}
+  .C2 .bsub{text-align:center;margin-top:6px;font-size:18px;display:flex;justify-content:center;align-items:center;gap:8px}
+  .C2 .fr{display:grid;grid-template-columns:repeat(3,1fr);row-gap:18px;margin:22px 12px 0}
+  .C2 .f{text-align:center}
+  .C2 .f .img{height:92px;display:grid;place-items:end center;position:relative}
+  .C2 .f .ph{position:absolute;right:8px;top:2px;width:34px;height:34px;border-radius:8px;overflow:hidden;border:1.5px solid #111;transform:rotate(6deg)}
+  .C2 .f .ph img{width:100%;height:100%;object-fit:cover}
+  .C2 .f .h{font-size:11.5px;color:#888;margin-top:4px}
+  .C2 .f .n{font-size:16px;margin-top:2px}
+  .C2 .f .d{display:inline-block;margin-top:5px;border:1.5px solid #E4E4E4;border-radius:10px;padding:2px 8px;font-size:12px;color:#aaa}
+  .C2 .f.wait .img{opacity:.35}
+  .note{margin-top:72px;background:#fff;border-radius:28px;padding:28px 32px;font-size:15px;line-height:1.7}
+  .note b{font-weight:800}
+  .note ul{margin:8px 0 0 18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>도락 홈,<br><b>말랑하고 빼꼼하게.</b></h1>
+  <p class="lead">보내준 레퍼런스 19장에서 결을 뽑아 홈(도시락통 화면) 시안 4개로 정리했어요. 삼김이 픽셀 에셋과 실제 도시락 사진을 그대로 써서 앱에 바로 옮길 수 있는 범위로만 그렸어요.</p>
+
+  <h2>01 · 레퍼런스에서 뽑은 결</h2>
+  <div class="keys">
+    <div class="key"><div><h3>가는 글씨 + 굵은 글씨</h3><p>한 문장 안에서 Light와 ExtraBold를 섞는 헤드라인. 지금 도락 헤드라인(300)에 굵은 한 단어만 얹으면 바로 나와요.</p></div><div class="from">blobs · Reimagine macha</div></div>
+    <div class="key"><div><h3>말랑한 덩어리 캐릭터</h3><p>팔다리 짧고 눈은 점 두 개. 바닥에 옅은 그림자, 뒤는 거의 흰 배경. 캐릭터가 주인공이고 UI는 숨죽여요.</p></div><div class="from">blobs · edoxi · Muse</div></div>
+    <div class="key"><div><h3>빼꼼 + 손가락</h3><p>카드 뒤에서 캐릭터가 손가락 걸고 내다보는 구도. 알림·새 도시락 도착 같은 순간에 딱 맞아요.</p></div><div class="from">Reimagine macha</div></div>
+    <div class="key"><div><h3>눈만으로 감정</h3><p>동그란 흰 눈 + 검은 눈동자, 혹은 선 하나짜리 눈. 입 없이도 기분이 읽혀요. 삼김이 표정 5종과 1:1로 맞출 수 있어요.</p></div><div class="from">Elemotion · 눈 모양 시트</div></div>
+    <div class="key"><div><h3>굵은 선 낙서 음식</h3><p>검은 두꺼운 외곽선, 볼터치, 다리 네 개. 김밥·주먹밥·계란프라이가 친구처럼 서 있어요.</p></div><div class="from">주먹밥 · 초밥 낙서 3장</div></div>
+    <div class="key"><div><h3>노랑 + 검정 한 방</h3><p>배경을 노랑이나 검정으로 크게 깔고 나머지는 크림. 도락의 #FFD25A가 이미 이 노랑이에요.</p></div><div class="from">Elemotion · macha</div></div>
+    <div class="key"><div><h3>스캘럽(물결) 가장자리</h3><p>위아래 영역을 반원 물결로 나누기. 도시락 뚜껑 테두리, 김 가장자리처럼 읽혀요.</p></div><div class="from">Reimagine macha</div></div>
+    <div class="key"><div><h3>검은 알약 버튼</h3><p>화면 아래 꽉 찬 검정 pill 하나 + 화살표. 할 일이 하나일 때 제일 또렷해요.</p></div><div class="from">blobs</div></div>
+  </div>
+
+  <h2>02 · 팔레트</h2>
+  <div class="palette">
+    <div class="sw" style="background:#FFD25A">단무지 노랑<span>#FFD25A · primary</span></div>
+    <div class="sw" style="background:#FFF4D9">밥 크림<span>#FFF4D9 · stage</span></div>
+    <div class="sw" style="background:#FFE7A6">계란 노른자<span>#FFE7A6 · tray</span></div>
+    <div class="sw" style="background:#1E1E1E;color:#fff">김 검정<span>#1E1E1E · 새로</span></div>
+    <div class="sw" style="background:#FF7A59;color:#fff">연어 주황<span>#FF7A59 · accent</span></div>
+    <div class="sw" style="background:#7BC08A">시금치 초록<span>#7BC08A · 집밥</span></div>
+    <div class="sw" style="background:#FFC9C2">볼터치 분홍<span>#FFC9C2 · 새로</span></div>
+    <div class="sw" style="background:#FBF8F1;border:1px solid #eee">밥알 흰색<span>#FBF8F1 · 새로</span></div>
+  </div>
+
+  <h2>03 · 눈으로 말하기 (삼김이 표정과 맞춤)</h2>
+  <div class="faces">
+    <div class="face"><svg viewBox="0 0 120 60"><rect x="4" y="4" width="112" height="52" rx="26" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><circle cx="42" cy="30" r="6" fill="#1E1E1E"/><circle cx="78" cy="30" r="6" fill="#1E1E1E"/></svg><b>기본</b><span>default · 점 두 개</span></div>
+    <div class="face"><svg viewBox="0 0 120 60"><rect x="4" y="4" width="112" height="52" rx="26" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M32 34q10-12 20 0M68 34q10-12 20 0" fill="none" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/></svg><b>신남</b><span>happy · 웃는 반달</span></div>
+    <div class="face"><svg viewBox="0 0 120 60"><rect x="4" y="4" width="112" height="52" rx="26" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M32 28q10 10 20 0M68 28q10 10 20 0" fill="none" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/></svg><b>느긋</b><span>calm · 감은 눈</span></div>
+    <div class="face"><svg viewBox="0 0 120 60"><rect x="4" y="4" width="112" height="52" rx="26" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M34 22l14 8-14 8M86 22l-14 8 14 8" fill="none" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>냠</b><span>nyam · &gt; &lt;</span></div>
+    <div class="face"><svg viewBox="0 0 120 60"><rect x="4" y="4" width="112" height="52" rx="26" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><circle cx="42" cy="30" r="12" fill="#fff" stroke="#1E1E1E" stroke-width="3"/><circle cx="45" cy="27" r="5" fill="#1E1E1E"/><circle cx="78" cy="30" r="12" fill="#fff" stroke="#1E1E1E" stroke-width="3"/><circle cx="81" cy="27" r="5" fill="#1E1E1E"/></svg><b>와</b><span>wow · 왕눈</span></div>
+  </div>
+
+  <h2>04 · 캐릭터 결 세 가지</h2>
+  <div class="chars">
+    <div class="char">
+      <div class="art" style="background:linear-gradient(#fff,#FFF4D9)">
+        <span class="sk" style="width:144px;height:144px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"></span>
+      </div>
+      <h3>지금 그대로: 픽셀 삼김이</h3>
+      <p>24×24 픽셀을 정수배로. 레트로한 맛이 있고 소품 꾸미기(모자·가방)랑 제일 잘 맞아요. 배경을 말랑 크림으로 바꾸면 레퍼런스 무드와도 어울려요.</p>
+      <div><span class="tag">에셋 있음</span><span class="tag">바로 적용</span></div>
+    </div>
+    <div class="char">
+      <div class="art" style="background:linear-gradient(#fff,#F4F1EA)">
+        <svg viewBox="0 0 200 170" width="220">
+          <defs><radialGradient id="cl" cx="40%" cy="30%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ECE6DA"/></radialGradient></defs>
+          <ellipse cx="100" cy="158" rx="58" ry="8" fill="rgba(0,0,0,.08)"/>
+          <path d="M100 18 C130 18 160 80 162 118 C164 148 140 156 100 156 C60 156 36 148 38 118 C40 80 70 18 100 18Z" fill="url(#cl)"/>
+          <path d="M66 104 h68 v46 c0 4-4 6-8 6 h-52 c-4 0-8-2-8-6z" fill="#262626"/>
+          <circle cx="86" cy="80" r="5" fill="#1E1E1E"/><circle cx="114" cy="80" r="5" fill="#1E1E1E"/>
+          <path d="M94 92 q6 5 12 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="76" cy="92" rx="7" ry="4" fill="#FFC9C2"/><ellipse cx="124" cy="92" rx="7" ry="4" fill="#FFC9C2"/>
+        </svg>
+      </div>
+      <h3>말랑 클레이 삼김이</h3>
+      <p>blobs·Muse처럼 둥근 3D 점토 느낌. 온보딩·마케팅·빈 화면 일러스트용으로 크게 쓰고, 앱 안 작은 자리는 픽셀을 유지하는 투트랙.</p>
+      <div><span class="tag">새로 그려야 함</span><span class="tag">일러스트용</span></div>
+    </div>
+    <div class="char">
+      <div class="art" style="background:#fff">
+        <svg viewBox="0 0 240 150" width="250">
+          <g stroke="#1E1E1E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M60 30 C70 30 104 90 104 108 C104 122 92 124 60 124 C28 124 16 122 16 108 C16 90 50 30 60 30Z" fill="#fff"/>
+            <path d="M40 98 h40 v26 h-40z" fill="#1E1E1E"/>
+            <path d="M44 124v10M76 124v10M10 92l-8-4M110 92l8-4"/>
+            <rect x="140" y="56" width="70" height="66" rx="10" fill="#1E1E1E"/>
+            <ellipse cx="175" cy="58" rx="35" ry="10" fill="#fff"/>
+            <path d="M160 122v10M190 122v10"/>
+          </g>
+          <rect x="163" y="50" width="9" height="9" fill="#7BC08A" stroke="#1E1E1E" stroke-width="2.5"/><rect x="177" y="50" width="9" height="9" fill="#FF7A59" stroke="#1E1E1E" stroke-width="2.5"/>
+          <circle cx="50" cy="80" r="4" fill="#1E1E1E"/><circle cx="70" cy="80" r="4" fill="#1E1E1E"/><path d="M56 86q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <ellipse cx="42" cy="88" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="78" cy="88" rx="6" ry="3.5" fill="#FFC9C2"/>
+          <circle cx="165" cy="90" r="4" fill="#fff"/><circle cx="185" cy="90" r="4" fill="#fff"/><path d="M171 97q4 4 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>굵은 선 낙서 반찬 친구들</h3>
+      <p>삼김이 옆에 김밥·계란프라이·브로콜리 같은 반찬 친구들을 낙서체로. 알림·빈 칸·스티커에 쓰면 귀여움이 확 올라가요.</p>
+      <div><span class="tag">SVG로 가볍게</span><span class="tag">스티커·빈 칸</span></div>
+    </div>
+  </div>
+
+  <h2>05 · 홈 시안</h2>
+  <div class="concepts">
+
+    <!-- A -->
+    <div class="concept">
+      <div class="phone A">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head">
+          <div class="brand">DORAK</div>
+          <div class="hl">오늘도 김이<br><b>모락모락.</b></div>
+        </div>
+        <div class="chip"><span class="sk px" style="width:28px;height:28px"><img src="/samkim_assets/body_mixed.png"><img src="/samkim_assets/face_default.png"></span><div><b>회사 점심팟</b><div style="font-size:11px;color:#999;letter-spacing:.08em">6 / 9 열었어요</div></div><span class="ok">✓</span></div>
+        <div class="stage">
+          <div class="arc"></div>
+          <div class="trio">
+            <span class="sk" style="width:72px;height:72px"><img src="/samkim_assets/body_brown.png"><img src="/samkim_assets/face_calm.png"></span>
+            <span class="sk" style="width:96px;height:96px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"><img src="/samkim_assets/item_hat_1_front.png"></span>
+            <span class="sk" style="width:72px;height:72px"><img src="/samkim_assets/body_black.png"><img src="/samkim_assets/face_nyam.png"></span>
+          </div>
+        </div>
+        <div class="grid9">
+          <div class="cell"><img class="photo" src="/photos/p1.jpg"></div>
+          <div class="cell"><img class="photo" src="/photos/p2.jpg"></div>
+          <div class="cell"><img class="photo" src="/photos/p6.jpg"></div>
+          <div class="cell"><img class="photo" src="/photos/p7.jpg"></div>
+          <div class="cell" style="display:grid;place-items:center;color:#ccc;font-size:22px">+</div>
+          <div class="cell"><img class="photo" src="/photos/p8.jpg"></div>
+        </div>
+        <div class="cta">내 도시락 올리기 <span>→</span></div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>A · 말랑 크림</h3>
+      <p>blobs 결. 흰→크림 그라데이션 위에 삼김이 셋이 점선 아치로 이어져 있고, 아래에 사진 칸. 할 일은 검은 알약 버튼 하나. 지금 구조에서 가장 적게 바뀌어요.</p>
+    </div>
+
+    <!-- B -->
+    <div class="concept">
+      <div class="phone B">
+        <div class="top">
+          <div class="status" style="padding:0 2px"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="eyes"><i></i><i></i></div>
+          <div class="hl">누가 먼저<br><b>열었을까?</b></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="lid">
+          <div class="peek"><span class="sk" style="width:96px;height:96px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_wow.png"></span></div>
+          <div class="hands"><i></i><i></i></div>
+          <div class="card">
+            <div class="av"><img src="/photos/p5.jpg" style="width:100%;height:100%;object-fit:cover"></div>
+            <div><b>민지가 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div>
+            <time>4분 전</time>
+          </div>
+          <div class="stack1"></div><div class="stack2"></div>
+        </div>
+        <div class="grid9">
+          <div class="cell"><img class="photo" src="/photos/p5.jpg"></div>
+          <div class="cell lidc"></div>
+          <div class="cell"><img class="photo" src="/photos/p3.jpg"></div>
+          <div class="cell lidc"></div>
+          <div class="cell"><img class="photo" src="/photos/p4.jpg"></div>
+          <div class="cell"></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>B · 빼꼼 뚜껑</h3>
+      <p>Reimagine macha 결. 크림 상단을 물결로 끊고 아래는 김처럼 검정. 방금 올라온 도시락이 쌓인 뚜껑 카드로 뜨고 삼김이가 손가락 걸고 빼꼼. 노란 칸은 아직 뚜껑 닫힌 자리.</p>
+    </div>
+
+    <!-- C -->
+    <div class="concept">
+      <div class="phone C">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head"><span class="boxname">회사 점심팟 ▾</span><span class="pill">친구 부르기</span></div>
+        <div class="hl">오늘 반찬 친구들,<br><em>다 모였나?</em></div>
+        <div class="doodles">
+          <svg viewBox="0 0 80 80" width="70" style="left:4px;top:30px"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><circle cx="40" cy="40" r="30" fill="#fff"/><circle cx="40" cy="42" r="13" fill="#FFD25A"/><path d="M14 66l-4 6M66 66l4 6"/></g><circle cx="35" cy="40" r="2.5"/><circle cx="45" cy="40" r="2.5"/></svg>
+          <span class="sk" style="width:96px;height:96px;position:absolute;left:50%;transform:translateX(-50%);top:14px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"></span>
+          <svg viewBox="0 0 80 80" width="66" style="right:6px;top:34px"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12c14 0 22 10 22 22 0 6-4 10-10 10H28c-6 0-10-4-10-10 0-12 8-22 22-22z" fill="#7BC08A"/><path d="M32 44v22h16V44" fill="#BFE3B5"/><path d="M34 66v6M46 66v6"/></g><circle cx="36" cy="54" r="2.5"/><circle cx="44" cy="54" r="2.5"/></svg>
+          <svg viewBox="0 0 30 30" width="22" style="left:96px;top:6px"><path d="M15 2v26M2 15h26" stroke="#FFD25A" stroke-width="4" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 30 30" width="16" style="right:96px;top:18px"><path d="M15 2v26M2 15h26" stroke="#FF7A59" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="tray">
+          <div class="grid9">
+            <div class="cell"><img class="photo" src="/photos/p2.jpg"><span class="lbl">나</span></div>
+            <div class="cell"><img class="photo" src="/photos/p6.jpg"><span class="lbl">민지</span></div>
+            <div class="cell" style="display:grid;place-items:center"><svg viewBox="0 0 60 40" width="46"><rect x="3" y="3" width="54" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 22q5-6 10 0M34 22q5-6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="cell"><img class="photo" src="/photos/p7.jpg"><span class="lbl">준호</span></div>
+            <div class="cell" style="display:grid;place-items:center"><svg viewBox="0 0 60 40" width="46"><rect x="3" y="3" width="54" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 18q5 6 10 0M34 18q5 6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></div>
+            <div class="cell"><img class="photo" src="/photos/p1.jpg"><span class="lbl">서연</span></div>
+            <div class="cell" style="background:#FFFCF4;border-style:dashed"></div>
+            <div class="cell"><img class="photo" src="/photos/p8.jpg"><span class="lbl">하늘</span></div>
+            <div class="cell" style="background:#FFFCF4;border-style:dashed"></div>
+          </div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>C · 낙서 도시락통</h3>
+      <p>주먹밥·초밥 낙서 결. 모든 걸 굵은 검은 선으로 묶어서 도시락통 자체가 그림처럼. 아직 안 올린 칸은 눈 모양 스티커(웃음·졸음)로 기분만 보여줘요. 3×3 아홉 칸 구조 그대로.</p>
+    </div>
+
+    <!-- D -->
+    <div class="concept">
+      <div class="phone D">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head">
+          <div><div class="date">2026. 12. 07 SUN</div><div class="logo">DORAK</div><span class="combo">🔥 연속 12일</span></div>
+          <div class="icons"><i></i><i></i></div>
+        </div>
+        <div class="week"><div class="day">월<b style="--f:0%">3</b></div><div class="day">화<b style="--f:40%">4</b></div><div class="day">수<b style="--f:0%">5</b></div><div class="day">목<b style="--f:0%">6</b></div><div class="day today">오늘<b style="--f:30%">7</b></div><div class="day">토<b style="--f:100%">8</b></div><div class="day">일<b style="--f:100%">9</b></div></div>
+        <div class="sec"><span class="lab">회사 점심팟<span>5/7 ›</span></span>
+          <div class="grid9"><div class="cell" style="background:#FFF8E1"><span class="nm">나</span><span class="chk">✓</span><div class="ph"><img src="/photos/p2.jpg"></div></div><div class="cell" style="background:#fff"><span class="nm">민지</span><span class="chk">✓</span><div class="ph"><img src="/photos/p5.jpg"></div></div><div class="cell" style="background:#EEF6FF"><span class="nm">준호</span><span class="sk" style="width:44px;height:44px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_calm.png"></span></div><div class="cell" style="background:#fff"><span class="nm">서연</span><span class="chk">✓</span><div class="ph"><img src="/photos/p1.jpg"></div></div><div class="cell" style="background:#F1F8EC"><span class="nm">하늘</span><span class="chk">✓</span><div class="ph"><img src="/photos/p6.jpg"></div></div><div class="cell" style="background:#fff"><span class="nm">도윤</span><span class="sk" style="width:44px;height:44px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_calm.png"></span></div><div class="cell" style="background:#FFF0F3"><span class="nm">유나</span><span class="chk">✓</span><div class="ph"><img src="/photos/p7.jpg"></div></div><div class="cell" style="background:#fff"><span class="nm"></span><span style="color:#bbb;font-size:20px;margin-bottom:14px">+</span></div><div class="cell" style="background:#fff"><span class="nm"></span><span style="color:#bbb;font-size:20px;margin-bottom:14px">+</span></div></div>
+        </div>
+        <div class="stats">
+          <div class="stat">🍙 집밥<b>3</b></div>
+          <div class="stat">🏪 편의점<b>1</b></div>
+          <div class="stat">🍲 식당<b>1</b></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>D · 선 굵은 도시락통</h3>
+      <p>nonDo·MY TURN 결. 굵은 검은 테두리 + 오른쪽 아래로 딱 떨어지는 그림자. 칸마다 옅은 파스텔, 올린 칸엔 비뚤어진 체크 도장. 위엔 요일 동그라미가 노랗게 차오르는 주간 기록, 연속 기록은 콤보 알약.</p>
+    </div>
+  </div>
+
+  <h2>06 · 삼김이 꾸미기 확장 (두 번째 레퍼런스)</h2>
+  <div class="keys">
+    <div class="key"><div><h3>속재료 = 정체성</h3><p>같은 삼각 몸에 가운데 속(명란·참치마요·연어·계란)만 바꿔도 전부 다른 친구가 돼요. 지금 밥 종류(흰·현미·잡곡·흑미) 다음 단계로 '속재료' 슬롯을 두면 자연스러워요.</p></div><div class="from">오니기리 속재료 시트 · 유루 오니기리</div></div>
+    <div class="key"><div><h3>김 감는 법 = 옷</h3><p>띠·기모노·전부·한쪽 눈 가리기·엿보기… 김 모양이 그대로 옷이 돼요. 모자·가방 말고 '김 스타일'을 꾸미기 탭 하나로.</p></div><div class="from">海苔の巻き方 시트</div></div>
+    <div class="key"><div><h3>흑백 선 + 그리드 피커</h3><p>큰 미리보기 아래 탭(머리·몸·소품) + 3열 네모 칸. 고른 칸만 두꺼운 테두리. 지금 꾸미기 화면 구조와 거의 같아서 결만 입히면 돼요.</p></div><div class="from">Humation</div></div>
+  </div>
+
+  <div class="chars" style="margin-top:16px">
+    <div class="char">
+      <h3>김 스타일 6종 (SVG 낙서 버전)</h3>
+      <div class="art" style="background:#F1EEE8;height:auto;padding:18px">
+        <svg viewBox="0 0 600 170" width="100%">
+          <defs>
+            <clipPath id="tri"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath>
+            <g id="body"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/></g>
+            <g id="outline"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/><path d="M38 120v14M62 120v14" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/></g>
+          </defs>
+          <!-- 기본 -->
+          <g transform="translate(0,0)"><use href="#body"/><g clip-path="url(#tri)"><rect x="30" y="82" width="40" height="40" fill="#1E1E1E"/></g><circle cx="40" cy="64" r="4"/><circle cx="60" cy="64" r="4"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">기본</text></g>
+          <!-- 띠 -->
+          <g transform="translate(100,0)"><use href="#body"/><g clip-path="url(#tri)"><path d="M0 50 L100 104 L100 124 L0 70Z" fill="#1E1E1E"/></g><circle cx="40" cy="60" r="4"/><circle cx="60" cy="60" r="4"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">띠</text></g>
+          <!-- 기모노 -->
+          <g transform="translate(200,0)"><use href="#body"/><g clip-path="url(#tri)"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z" fill="#1E1E1E"/></g><circle cx="40" cy="62" r="4"/><circle cx="60" cy="62" r="4"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">기모노</text></g>
+          <!-- 전부 -->
+          <g transform="translate(300,0)"><g clip-path="url(#tri)"><rect width="100" height="130" fill="#1E1E1E"/></g><circle cx="40" cy="66" r="4" fill="#fff"/><circle cx="60" cy="66" r="4" fill="#fff"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">전부</text></g>
+          <!-- 엿보기 -->
+          <g transform="translate(400,0)"><g clip-path="url(#tri)"><rect width="100" height="130" fill="#1E1E1E"/><ellipse cx="50" cy="64" rx="24" ry="13" fill="#fff"/></g><circle cx="41" cy="64" r="4"/><circle cx="59" cy="64" r="4"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">엿보기</text></g>
+          <!-- 한쪽 눈 -->
+          <g transform="translate(500,0)"><use href="#body"/><g clip-path="url(#tri)"><rect x="50" y="40" width="40" height="34" fill="#1E1E1E" transform="rotate(-18 70 57)"/></g><circle cx="38" cy="64" r="4"/><circle cx="62" cy="64" r="4" fill="#fff"/><use href="#outline"/><text x="50" y="160" text-anchor="middle" font-size="15" font-weight="700">한쪽 눈</text></g>
+        </svg>
+      </div>
+      <p>지금 픽셀 삼김이는 '기본' 김이 몸에 그려져 있어요. 김을 body와 분리된 레이어(nori_*)로 빼면 꾸미기 슬롯이 하나 늘어요.</p>
+    </div>
+    <div class="char">
+      <h3>꾸미기 화면 결 (Humation식)</h3>
+      <div class="art" style="background:#fff;height:auto;padding:0;display:block">
+        <div style="background:#F4F4F4;border-radius:20px;height:150px;display:grid;place-items:center">
+          <span class="sk" style="width:120px;height:120px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"><img src="/samkim_assets/item_hat_2_front.png"></span>
+        </div>
+        <div style="display:flex;justify-content:space-around;font-size:13px;font-weight:700;color:#bbb;margin:12px 0"><span style="color:#1E1E1E">밥</span><span>속</span><span>김</span><span>모자</span><span>소품</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <div style="aspect-ratio:1;border:3px solid #1E1E1E;border-radius:16px;background:#F4F4F4;display:grid;place-items:center"><span class="sk" style="width:48px;height:48px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_default.png"></span></div>
+          <div style="aspect-ratio:1;border:1.5px solid #EEE;border-radius:16px;display:grid;place-items:center"><span class="sk" style="width:48px;height:48px"><img src="/samkim_assets/body_brown.png"><img src="/samkim_assets/face_default.png"></span></div>
+          <div style="aspect-ratio:1;border:1.5px solid #EEE;border-radius:16px;display:grid;place-items:center"><span class="sk" style="width:48px;height:48px"><img src="/samkim_assets/body_mixed.png"><img src="/samkim_assets/face_default.png"></span></div>
+        </div>
+      </div>
+      <p>큰 무대 + 텍스트 탭 + 3열 칸, 고른 칸만 검은 굵은 테두리. 색은 거의 빼고 삼김이만 컬러.</p>
+    </div>
+  </div>
+
+
+  <h2>07 · 세 번째 레퍼런스: 선 굵은 정리 앱 결</h2>
+  <div class="keys">
+    <div class="key"><div><h3>하드 섀도 카드</h3><p>2~3px 검은 테두리에 4px 아래로 밀린 단색 그림자. 흐린 그림자 없이 종이를 오려 붙인 느낌.</p></div><div class="from">nonDo · 배송 UI 키트</div></div>
+    <div class="key"><div><h3>테두리 위 라벨</h3><p>섹션 이름이 박스 선 위에 걸쳐 앉아요. '회사 점심팟 5/7 ›'처럼 도시락통 이름을 올리기 좋아요.</p></div><div class="from">nonDo</div></div>
+    <div class="key"><div><h3>3×3 타일 + 체크 도장</h3><p>칸마다 옅은 색, 다 한 칸엔 기울어진 검은 체크. 도락 아홉 칸과 구조가 똑같아요.</p></div><div class="from">MY TURN</div></div>
+    <div class="key"><div><h3>차오르는 날짜 동그라미</h3><p>요일 원 안이 아래부터 채워져요. 그날 도시락통이 얼마나 열렸는지 보여주기 딱.</p></div><div class="from">MY TURN · 위젯</div></div>
+    <div class="key"><div><h3>모노 숫자 + 콤보 알약</h3><p>날짜·카운트는 고정폭 글씨, 연속 기록은 검은 알약에 노란 글씨로.</p></div><div class="from">Puzzle diary</div></div>
+    <div class="key"><div><h3>한 달 동그라미 달력</h3><p>날짜 원이 색으로 차는 월간 그리드. 내 도시락 탭의 '캘린더'에 바로 쓸 수 있어요.</p></div><div class="from">위젯 시트</div></div>
+  </div>
+
+
+  <h2>08 · 섞은 바리에이션</h2>
+  <p class="lead" style="margin:-6px 0 24px">좋다고 한 것들(굵은 선 낙서 반찬, 빼꼼 뚜껑, 김 스타일, D 뼈대, A 크림)을 세 가지 비율로 섞었어요.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone M M1">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head">
+          <div><div class="mono" style="font-size:11px;color:#8a7f66">2026.12.07 · MON</div><div class="hl" style="margin-top:6px">오늘도 김이<br><b>모락모락.</b></div></div>
+          <span class="combo mono" style="margin-top:4px">🔥 12일째</span>
+        </div>
+        <div class="week"><div class="day">월<b style="--f:0%">1</b></div><div class="day">화<b style="--f:0%">2</b></div><div class="day">수<b style="--f:45%">3</b></div><div class="day">목<b style="--f:0%">4</b></div><div class="day">금<b style="--f:20%">5</b></div><div class="day">토<b style="--f:100%">6</b></div><div class="day today">오늘<b style="--f:35%">7</b></div></div>
+        <div class="box">
+          <span class="lab">회사 점심팟<span>5/7 ›</span></span>
+          <div class="peek"><span class="sk" style="width:64px;height:64px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"></span></div><div class="hands"><i></i><i></i></div>
+          <div class="g9"><div class="t"><img class="f" src="/photos/p2.jpg"><span class="ck">✓</span><span class="nm">나</span></div><div class="t"><img class="f" src="/photos/p5.jpg"><span class="ck">✓</span><span class="nm">민지</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 22q5-6 10 0M34 22q5-6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">준호</span></div><div class="t"><img class="f" src="/photos/p1.jpg"><span class="ck">✓</span><span class="nm">서연</span></div><div class="t"><img class="f" src="/photos/p6.jpg"><span class="ck">✓</span><span class="nm">하늘</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 18q5 6 10 0M34 18q5 6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">도윤</span></div><div class="t"><img class="f" src="/photos/p7.jpg"><span class="ck">✓</span><span class="nm">유나</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div></div>
+          <div class="friends"><svg viewBox="0 0 80 90" width="40"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/><path d="M38 49q2 2 4 0" stroke="#1E1E1E" stroke-width="2" fill="none"/></svg></div>
+          <div style="position:absolute;right:-12px;bottom:-22px;z-index:4"><svg viewBox="0 0 80 90" width="36"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8c8 0 12 4 14 8 8-2 16 4 16 12 0 8-6 12-12 12H22c-6 0-12-4-12-12 0-8 8-14 16-12 2-4 6-8 14-8z" fill="#7BC08A"/><path d="M30 40v32h20V40" fill="#CFEAC4"/><path d="M34 72v10M46 72v10"/></g><circle cx="36" cy="54" r="2.5"/><circle cx="44" cy="54" r="2.5"/></svg></div>
+        </div>
+        <div class="cta">내 도시락 올리기 <span>→</span></div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>M1 · 모락 도시락통</h3>
+      <p class="varnote"><b>A 크림 + D 뼈대 + B 빼꼼 + C 스티커.</b> 크림 그라데이션 위에 굵은 선·하드 섀도 도시락통. 픽셀 삼김이가 통 모서리에 손가락 걸고 빼꼼, 아직 안 올린 친구 칸은 눈 스티커, 통 모서리엔 낙서 계란·브로콜리.</p>
+    </div>
+    <div class="concept">
+      <div class="phone M M2">
+        <div class="top">
+          <div class="status" style="padding:0 2px"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="goog"><i></i><i></i></div>
+          <div class="hl">누가 먼저<br><b>열었을까?</b></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="lid">
+          <div class="peek"><svg viewBox="-4 0 108 136" width="78" height="105"><defs><clipPath id="oc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc1)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="card">
+            <div class="av"><img src="/photos/p5.jpg"></div>
+            <div><b>민지가 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div>
+            <time class="mono">4분 전</time>
+          </div>
+          <div class="st1"></div><div class="st2"></div>
+        </div>
+        <div class="box">
+          <span class="lab">회사 점심팟<span>5/7 ›</span></span>
+          <div class="g9"><div class="t"><img class="f" src="/photos/p2.jpg"><span class="ck">✓</span><span class="nm">나</span></div><div class="t"><img class="f" src="/photos/p5.jpg"><span class="ck">✓</span><span class="nm">민지</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><circle cx="23" cy="20" r="4"/><circle cx="39" cy="20" r="4"/></svg><span class="nm">준호</span></div><div class="t"><img class="f" src="/photos/p1.jpg"><span class="ck">✓</span><span class="nm">서연</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 18q5 6 10 0M34 18q5 6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">하늘</span></div><div class="t"><img class="f" src="/photos/p3.jpg"><span class="ck">✓</span><span class="nm">도윤</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 22q5-6 10 0M34 22q5-6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">유나</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>M2 · 빼꼼 뚜껑 도착</h3>
+      <p class="varnote"><b>B 빼꼼 + D 하드 섀도 + 김 스타일(엿보기).</b> 단무지 노랑 상단을 물결로 끊고, 새로 열린 도시락이 쌓인 뚜껑 카드로. 그 뒤에서 '엿보기 김' 입은 낙서 삼김이가 내다봐요. 새 도시락이 왔을 때의 홈 상태.</p>
+    </div>
+    <div class="concept">
+      <div class="phone M M3">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head"><span class="boxname">회사 점심팟 ▾</span><span class="pill">친구 부르기</span></div>
+        <div class="stage">
+          <span class="bub">반찬 친구들, 다 모였나?</span>
+          <div class="arc"></div>
+          <div class="line"><svg viewBox="0 0 80 90" width="46"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/><path d="M38 49q2 2 4 0" stroke="#1E1E1E" stroke-width="2" fill="none"/></svg><svg viewBox="-4 0 108 136" width="70" height="94"><defs><clipPath id="oc2"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M10 92l-9-5M90 92l9-5" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc2)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><path d="M35 66q5-7 10 0M55 66q5-7 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M45 72q5 6 10 0" stroke="#1E1E1E" stroke-width="3" fill="#FF8A8A" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><svg viewBox="0 0 80 90" width="46"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46c0-22 10-36 24-36s24 14 24 36z" fill="#FF7A59"/><path d="M16 46l-4 22M28 46l-2 26M40 46v28M52 46l2 26M64 46l4 22"/></g><circle cx="33" cy="32" r="2.5"/><circle cx="47" cy="32" r="2.5"/><ellipse cx="27" cy="38" rx="4" ry="2.5" fill="#FFC9C2"/><ellipse cx="53" cy="38" rx="4" ry="2.5" fill="#FFC9C2"/></svg><svg viewBox="0 0 80 90" width="44"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8c8 0 12 4 14 8 8-2 16 4 16 12 0 8-6 12-12 12H22c-6 0-12-4-12-12 0-8 8-14 16-12 2-4 6-8 14-8z" fill="#7BC08A"/><path d="M30 40v32h20V40" fill="#CFEAC4"/><path d="M34 72v10M46 72v10"/></g><circle cx="36" cy="54" r="2.5"/><circle cx="44" cy="54" r="2.5"/></svg></div>
+        </div>
+        <div class="nori"><span class="lbl">오늘 김 옷</span>
+          <span class="o"><svg viewBox="-4 0 108 136" width="26" height="35"><defs><clipPath id="oc3"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc3)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></span>
+          <span class="o on"><svg viewBox="-4 0 108 136" width="26" height="35"><defs><clipPath id="oc4"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc4)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></span>
+          <span class="o"><svg viewBox="-4 0 108 136" width="26" height="35"><defs><clipPath id="oc5"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc5)" fill="#1E1E1E"><path d="M0 50 L100 104 L100 124 L0 70Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></span>
+          <span class="o"><svg viewBox="-4 0 108 136" width="26" height="35"><defs><clipPath id="oc6"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc6)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></span>
+          <span class="o"><svg viewBox="-4 0 108 136" width="26" height="35"><defs><clipPath id="oc7"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc7)" fill="#1E1E1E"><rect width="100" height="130"/></g><circle cx="41" cy="64" r="4" fill="#fff"/><circle cx="59" cy="64" r="4" fill="#fff"/><path d="M46 72q4 4 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></span>
+        </div>
+        <div class="box">
+          <span class="lab">오늘 열린 칸<span>4/6 ›</span></span>
+          <div class="g9"><div class="t"><img class="f" src="/photos/p2.jpg"><span class="ck">✓</span><span class="nm">나</span></div><div class="t"><img class="f" src="/photos/p5.jpg"><span class="ck">✓</span><span class="nm">민지</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 22q5-6 10 0M34 22q5-6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">준호</span></div><div class="t"><img class="f" src="/photos/p1.jpg"><span class="ck">✓</span><span class="nm">서연</span></div><div class="t"><img class="f" src="/photos/p6.jpg"><span class="ck">✓</span><span class="nm">하늘</span></div><div class="t" style="background:#FFFCF4"><svg viewBox="0 0 62 40" width="46"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 18q5 6 10 0M34 18q5 6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><span class="nm">도윤</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div><div class="t empty"><span style="color:#bbb;font-size:18px">+</span></div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div>
+      <h3>M3 · 반찬 친구들 무대</h3>
+      <p class="varnote"><b>C 낙서 + 김 스타일 + A 무대 + D 박스.</b> 삼김이를 낙서체로 바꾸고 계란·문어 소시지·브로콜리 친구들과 크림 무대에 세웠어요. 바로 아래 '오늘 김 옷'에서 김 스타일을 톡톡 바꿔 입혀요.</p>
+    </div>
+  </div>
+
+  <h2>08-1 · 낙서 부품 (김 스타일 × 표정 × 밥 종류)</h2>
+  <div class="parts"><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc8"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc8)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>기본 · 점눈</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc9"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M10 92l-9-5M90 92l9-5" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc9)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><path d="M35 66q5-7 10 0M55 66q5-7 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M45 72q5 6 10 0" stroke="#1E1E1E" stroke-width="3" fill="#FF8A8A" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>기모노 · 신남</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc10"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc10)" fill="#1E1E1E"><path d="M0 50 L100 104 L100 124 L0 70Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><path d="M35 64q5 5 10 0M55 64q5 5 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>띠 · 느긋</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc11"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc11)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>엿보기</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc12"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc12)" fill="#1E1E1E"><rect width="100" height="130"/></g><circle cx="41" cy="64" r="4" fill="#fff"/><circle cx="59" cy="64" r="4" fill="#fff"/><path d="M46 72q4 4 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>전부</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc13"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc13)" fill="#1E1E1E"><rect x="50" y="40" width="40" height="34" transform="rotate(-18 70 57)"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="40" cy="64" r="8" fill="#fff" stroke="#1E1E1E" stroke-width="3"/><circle cx="42" cy="62" r="3.5" fill="#1E1E1E"/><circle cx="60" cy="64" r="8" fill="#fff" stroke="#1E1E1E" stroke-width="3"/><circle cx="62" cy="62" r="3.5" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>한쪽 눈 · 와</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc14"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#oc14)" fill="#1E1E1E"><path d="M0 84H100V100H0Z M42 84h16v40h-16z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><path d="M35 59l8 5-8 5M65 59l-8 5 8 5" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>스모 · 냠</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc15"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#EBD9B8"/><g clip-path="url(#oc15)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M46 72q4 4 8 0" stroke="#1E1E1E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>현미밥</figcaption></figure><figure><svg viewBox="-4 0 108 136" width="60" height="80"><defs><clipPath id="oc16"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#D9C2E0"/><g clip-path="url(#oc16)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><ellipse cx="70" cy="72" rx="6" ry="3.5" fill="#FFC9C2"/><path d="M35 64q5 5 10 0M55 64q5 5 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg><figcaption>흑미밥</figcaption></figure><figure><svg viewBox="0 0 80 90" width="52"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/><path d="M38 49q2 2 4 0" stroke="#1E1E1E" stroke-width="2" fill="none"/></svg><figcaption>계란프라이</figcaption></figure><figure><svg viewBox="0 0 80 90" width="48"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8c8 0 12 4 14 8 8-2 16 4 16 12 0 8-6 12-12 12H22c-6 0-12-4-12-12 0-8 8-14 16-12 2-4 6-8 14-8z" fill="#7BC08A"/><path d="M30 40v32h20V40" fill="#CFEAC4"/><path d="M34 72v10M46 72v10"/></g><circle cx="36" cy="54" r="2.5"/><circle cx="44" cy="54" r="2.5"/></svg><figcaption>브로콜리</figcaption></figure><figure><svg viewBox="0 0 80 90" width="52"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46c0-22 10-36 24-36s24 14 24 36z" fill="#FF7A59"/><path d="M16 46l-4 22M28 46l-2 26M40 46v28M52 46l2 26M64 46l4 22"/></g><circle cx="33" cy="32" r="2.5"/><circle cx="47" cy="32" r="2.5"/><ellipse cx="27" cy="38" rx="4" ry="2.5" fill="#FFC9C2"/><ellipse cx="53" cy="38" rx="4" ry="2.5" fill="#FFC9C2"/></svg><figcaption>문어 소시지</figcaption></figure><figure><svg viewBox="0 0 62 40" width="58"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 22q5-6 10 0M34 22q5-6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><figcaption>칸 스티커 · 웃음</figcaption></figure><figure><svg viewBox="0 0 62 40" width="58"><rect x="3" y="3" width="56" height="34" rx="17" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="3"/><path d="M18 18q5 6 10 0M34 18q5 6 10 0" stroke="#1E1E1E" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><figcaption>칸 스티커 · 졸음</figcaption></figure></div>
+
+
+  <h2>09 · 더 심플한 낙서 홈 + 꾸미기는 전부 아이템</h2>
+  <p class="lead" style="margin:-6px 0 24px">홈에는 도시락통·삼김이·헤드라인만 남겼어요. 요일·콤보·반찬 친구·무늬 같은 자잘한 꾸밈은 빼고, 전부 뚜껑에서 나오는 아이템으로 옮겼어요.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone S">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head">
+          <div class="row"><span class="boxname">회사 점심팟 ▾</span><span class="date">12.07 MON</span></div>
+          <div class="hl">오늘도 김이<br><b>모락모락.</b></div>
+        </div>
+        <div class="box">
+          <div class="me"><svg viewBox="-18 -16 136 158" width="96" height="112" style="overflow:visible"><defs><clipPath id="sc20"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc20)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="g9"><div class="t ph"><img src="/photos/p2.jpg"><span class="nm">나</span></div><div class="t ph"><img src="/photos/p5.jpg"><span class="nm">민지</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg><span class="nm">준호</span></div><div class="t ph"><img src="/photos/p1.jpg"><span class="nm">서연</span></div><div class="t ph"><img src="/photos/p6.jpg"><span class="nm">하늘</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">도윤</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">유나</span></div><div class="t empty"></div><div class="t empty"></div></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div><h3>S1 · 기본 (아이템 없음)</h3><p class="varnote">흰 밥 + 기본 김 + 눈만(입 없음). 선은 하나, 색은 노랑 하나. 올린 칸은 사진, 아직인 칸은 눈만, 빈자리는 점선.</p></div>
+    <div class="concept">
+      <div class="phone S dressed">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="head">
+          <div class="row"><span class="boxname">회사 점심팟 ▾</span><span class="date">12.07 MON</span></div>
+          <div class="hl">오늘도 김이<br><b>모락모락.</b></div>
+        </div>
+        <div class="box">
+          <div class="me"><svg viewBox="-18 -16 136 158" width="96" height="112" style="overflow:visible"><defs><clipPath id="sc21"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="5" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc21)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/><path d="M22 30c-4-14 10-26 28-26s34 10 30 24c-2 8-14 8-24 6s-28 6-34-4z" fill="#fff" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="18" r="9" fill="#FFD25A" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M92 92c-4 0-6 4-4 8l-4 20c0 6 30 6 30 0l-4-20c2-4 0-8-4-8" fill="#FF8A6A" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 92c2-6 10-6 12 0" fill="none" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="98" r="3" fill="#fff"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="g9"><div class="t ph"><img src="/photos/p2.jpg"><span class="nm">나</span></div><div class="t ph"><img src="/photos/p5.jpg"><span class="nm">민지</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg><span class="nm">준호</span></div><div class="t ph"><img src="/photos/p1.jpg"><span class="nm">서연</span></div><div class="t ph"><img src="/photos/p6.jpg"><span class="nm">하늘</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">도윤</span></div><div class="t"><svg viewBox="0 0 62 28" width="48"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">유나</span></div><div class="t empty"></div><div class="t empty"></div></div><div class="buddy" style="right:-14px;top:-34px"><svg viewBox="0 0 80 90" width="40"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/></svg></div><div class="buddy" style="left:-12px;bottom:-26px"><svg viewBox="0 0 80 90" width="40"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46c0-22 10-36 24-36s24 14 24 36z" fill="#FF7A59"/><path d="M16 46l-4 22M28 46l-2 26M40 46v28M52 46l2 26M64 46l4 22"/></g><circle cx="33" cy="32" r="2.5"/><circle cx="47" cy="32" r="2.5"/></svg></div>
+        </div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div><h3>S2 · 아이템 입힌 상태</h3><p class="varnote">같은 홈에 <b>기모노 김 + 계란프라이 베레 + 보자기 가방</b>, 반찬 친구 <b>계란·문어 소시지</b>, 통 무늬 <b>빨강 체크</b>를 낀 모습. 모으는 재미가 홈에서 바로 보여요.</p></div>
+  </div>
+
+  <h2>09-1 · 아이템 슬롯 (낙서 버전)</h2>
+  <div class="slots"><div class="slot"><h3>김 옷<small class="new">새 슬롯 · 아이템</small></h3><p>몸에 그려진 김을 따로 빼서 갈아입히기. 기본은 '기본 김'.</p><div class="its"><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>기본 김<span class="rar">기본</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc2"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc2)" fill="#1E1E1E"><path d="M0 50 L100 104 L100 124 L0 70Z"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>띠 김<span class="rar">기본</span></div><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc3"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc3)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>기모노 김<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc4"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc4)" fill="#1E1E1E"><path d="M0 84H100V100H0Z M42 84h16v40h-16z"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>스모 김<span class="rar">기본</span></div><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc5"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc5)" fill="#1E1E1E"><rect x="50" y="40" width="40" height="34" transform="rotate(-18 70 57)"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>한쪽 눈 김<span class="rar">스페셜</span></div><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc6"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc6)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>엿보기 김<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc7"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc7)" fill="#1E1E1E"><rect width="100" height="130"/></g><circle cx="41" cy="64" r="4" fill="#fff"/><circle cx="59" cy="64" r="4" fill="#fff"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>통김<span class="rar">기본</span></div></div></div><div class="slot"><h3>모자<small class="">hat · 있던 슬롯</small></h3><p>지금 아이템 그대로 낙서로 다시 그림.</p><div class="its"><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc8"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc8)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><circle cx="50" cy="6" r="9" fill="#E5484D" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 -3c2-6 8-8 12-6" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg></div>매실 꼭지<span class="rar">기본</span></div><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc9"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc9)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><path d="M22 30c-4-14 10-26 28-26s34 10 30 24c-2 8-14 8-24 6s-28 6-34-4z" fill="#fff" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="18" r="9" fill="#FFD25A" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>계란프라이 베레<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc10"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc10)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><path d="M50 9v-10" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 0c-4-10-14-12-18-8 2 8 10 10 18 8zM50 -2c4-10 14-12 18-8-2 8-10 10-18 8z" fill="#9BD08A" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>새싹<span class="rar">기본</span></div></div></div><div class="slot"><h3>얼굴<small class="">face · 있던 슬롯</small></h3><div class="its"><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc11"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc11)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><circle cx="40" cy="64" r="10" fill="none" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="60" cy="64" r="10" fill="none" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 64h0" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>동그란 안경<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc12"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc12)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><path d="M33 50l12 3M67 50l-12 3" stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"/></svg></div>눈썹<span class="rar">기본</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc13"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc13)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><g transform="translate(74 74)"><circle r="4" cx="0" cy="-6" fill="#FF9EB5"/><circle r="4" cx="6" cy="0" fill="#FF9EB5"/><circle r="4" cx="0" cy="6" fill="#FF9EB5"/><circle r="4" cx="-6" cy="0" fill="#FF9EB5"/><circle r="3" fill="#FFD25A"/></g></svg></div>꽃 스티커<span class="rar">기본</span></div></div></div><div class="slot"><h3>가방<small class="">bag · 있던 슬롯</small></h3><div class="its"><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc14"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc14)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><path d="M92 92c-4 0-6 4-4 8l-4 20c0 6 30 6 30 0l-4-20c2-4 0-8-4-8" fill="#FF8A6A" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 92c2-6 10-6 12 0" fill="none" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="98" r="3" fill="#fff"/></svg></div>보자기 가방<span class="rar">기본</span></div><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc15"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc15)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><rect x="86" y="92" width="28" height="26" rx="6" fill="#8EC5FF" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 92c0-10 20-10 20 0" fill="none" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 104h28" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>보냉백<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc16"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc16)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><rect x="92" y="80" width="12" height="42" rx="6" fill="#FFE7A6" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="98" cy="90" r="3" fill="#1E1E1E"/></svg></div>수저집<span class="rar">기본</span></div></div></div><div class="slot"><h3>자리<small class="">seat · 있던 슬롯</small></h3><div class="its"><div class="it special"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc17"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc17)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/><path d="M6 104l6 26h76l6-26-8 6-8-6-8 6-8-6-8 6-8-6-8 6-8-6-8 6-8-6z" fill="#FFF" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 118h76" stroke="#FF8A6A" stroke-width="2.5"/></svg></div>반찬 컵<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc18"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M-8 128c4-12 16-8 22-10 6-8 18-6 24-2 6-6 20-6 26 0 8-4 20-4 24 4 8 0 14 4 14 10z" fill="#9BD08A" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc18)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>상추 방석<span class="rar">기본</span></div><div class="it basic"><div class="card"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc19"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M-14 126h128l-8 12H-6z" fill="#FFF4D9" stroke="#1E1E1E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 126l-4 12M34 126l-2 12M58 126l2 12M82 126l4 12" stroke="#FF8A6A" stroke-width="3"/><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc19)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div>소풍 돗자리<span class="rar">기본</span></div></div></div><div class="slot"><h3>반찬 친구<small class="new">새 슬롯 · 아이템</small></h3><p>홈 도시락통 모서리에 같이 앉는 친구. 낙서 계란·문어 소시지·브로콜리.</p><div class="its"><div class="it basic"><div class="card"><svg viewBox="0 0 80 90" width="52"><g stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/></svg></div>계란프라이<span class="rar">기본</span></div><div class="it special"><div class="card"><svg viewBox="0 0 80 90" width="52"><g stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 46c0-22 10-36 24-36s24 14 24 36z" fill="#FF7A59"/><path d="M16 46l-4 22M28 46l-2 26M40 46v28M52 46l2 26M64 46l4 22"/></g><circle cx="33" cy="32" r="2.5"/><circle cx="47" cy="32" r="2.5"/></svg></div>문어 소시지<span class="rar">스페셜</span></div><div class="it basic"><div class="card"><svg viewBox="0 0 80 90" width="48"><g stroke="#1E1E1E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8c8 0 12 4 14 8 8-2 16 4 16 12 0 8-6 12-12 12H22c-6 0-12-4-12-12 0-8 8-14 16-12 2-4 6-8 14-8z" fill="#7BC08A"/><path d="M30 40v32h20V40" fill="#CFEAC4"/><path d="M34 72v10M46 72v10"/></g><circle cx="36" cy="54" r="2.5"/><circle cx="44" cy="54" r="2.5"/></svg></div>브로콜리<span class="rar">기본</span></div></div></div><div class="slot"><h3>통 무늬<small>bg · 있던 슬롯</small></h3><p>도시락통 바탕 무늬. 지금 체크·땡땡이·줄무늬를 홈 도시락통 안쪽에 깔아요.</p><div class="its">
+<div class="it"><div class="card" style="background:#fff"></div>기본 페이퍼<span class="rar">기본</span></div>
+<div class="it"><div class="card" style="background:#fff url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23FFE3DC'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23FFE3DC'/%3E%3C/svg%3E&quot;)"></div>빨강 체크<span class="rar">기본</span></div>
+<div class="it"><div class="card" style="background:#fff radial-gradient(#FFD25A 2.5px,transparent 3px) 0 0/14px 14px"></div>땡땡이<span class="rar">기본</span></div>
+<div class="it special"><div class="card" style="background:repeating-linear-gradient(90deg,#DCEBC8 0 8px,#C6DEA8 8px 10px)"></div>대나무 발<span class="rar">스페셜</span></div>
+</div></div></div>
+
+
+  <h2>10 · M2 + 퍼즐 다이어리 결</h2>
+  <p class="lead" style="margin:-6px 0 24px">M2의 노란 물결 + 빼꼼 뚜껑을 뼈대로, 퍼즐 다이어리의 고정폭 날짜·콤보 알약·작은 대문자 라벨·손글씨 화살표·떠 있는 탭을 얹었어요. 삼김이는 눈만.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone P">
+        <div class="top">
+          <div class="status" style="padding:0 2px"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="date mono">Mon 07 Dec</div>
+          <span class="combo mono">🔥 Combo x12</span>
+          <div class="ib"><i></i><i></i></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="lid">
+          <div class="peek"><svg viewBox="-18 -16 136 158" width="80" height="93" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="5"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="card"><div class="av"><img src="/photos/p5.jpg"></div><div><b>민지가 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div><time class="mono">4m</time></div>
+          <div class="st1"></div><div class="st2"></div>
+        </div>
+        <div class="cap mono">회사 점심팟 · 5/7 OPEN</div>
+        <div class="g9"><div class="t ph"><img src="/photos/p2.jpg"><span class="nm">나</span></div><div class="t ph"><img src="/photos/p5.jpg"><span class="nm">민지</span></div><div class="t"><svg viewBox="0 0 62 28" width="44"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg><span class="nm">준호</span></div><div class="t ph"><img src="/photos/p1.jpg"><span class="nm">서연</span></div><div class="t"><svg viewBox="0 0 62 28" width="44"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">하늘</span></div><div class="t ph"><img src="/photos/p3.jpg"><span class="nm">도윤</span></div><div class="t"><svg viewBox="0 0 62 28" width="44"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg><span class="nm">유나</span></div><div class="t empty"></div><div class="t empty"></div></div>
+        <div class="seg mono"><span class="on">오늘</span><span>주</span><span>달</span><span>모아보기</span></div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div><h3>S3 · 홈</h3><p class="varnote"><b>Mon 07 Dec</b> 고정폭 날짜 + 연속 기록 <b>Combo</b>. 새 도시락은 뚜껑 카드로 쌓이고 엿보기 김 삼김이가 빼꼼. 아래 떠 있는 <b>오늘·주·달·모아보기</b> 탭으로 기록 보기 전환.</p></div>
+    <div class="concept">
+      <div class="phone P">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="bk"><div><div class="date mono" style="font-size:22px">Mon 07 Dec</div><span class="combo mono">🔥 Combo x12</span></div><i></i></div>
+        <div class="photo"><img src="/photos/p1.jpg"><span class="grade">집밥</span></div>
+        <div class="cap mono">DISHES</div>
+        <div class="chips"><span>계란말이</span><span>시금치나물</span><span>불고기</span><span style="border-style:dashed;color:#999">+</span></div>
+        <div class="cap mono">TODAY'S LINE</div>
+        <div class="sent">계란말이가 도톰한<br>도시락이에요. ☀️</div>
+        <div class="cnt mono">14/40</div>
+        <div class="cap mono" style="margin-top:10px">WHO SEES</div>
+        <div class="vis"><span class="on">모두</span><span>도시락통</span><span>나만</span></div>
+        <div class="note2 mono" style="right:22px;bottom:110px;text-align:right"><svg viewBox="0 0 60 40" width="48" style="vertical-align:middle"><path d="M56 32C40 34 18 30 8 10M8 10l2 12M8 10l11 4" stroke="#1E1E1E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><br>올리면 오늘 뚜껑 1번!</div>
+        <div class="lock">도시락통에 올리기</div>
+        <div class="after mono">Added to 회사 점심팟.</div>
+      </div><h3>S4 · 올리기 (S14 결과)</h3><p class="varnote">퍼즐 다이어리의 'Today's sentence'가 도락의 <b>공개 한 줄</b>과 똑같은 자리예요. 사진 → 반찬 칩 → 한 줄(40자) → 누구에게 → 검은 버튼 하나. 손글씨 화살표로 '올리면 뚜껑 1번' 힌트.</p></div>
+  </div>
+
+
+  <h2>11 · 얇은 선으로 정리 (MY TURN 결)</h2>
+  <p class="lead" style="margin:-6px 0 24px">안쪽은 전부 1px 선으로. 칸끼리 선을 나눠 쓰고(간격 없음), 칸마다 아주 옅은 색. 두꺼운 그림자는 빼고 노란 물결·빼꼼 삼김이만 포인트로 남겼어요.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone T">
+        <div class="top">
+          <div class="status" style="padding:0 2px"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="date mono">DECEMBER 07, 2026 · 🔥 12</div>
+          <div class="title">회사 점심팟 ▾</div>
+          <div class="ib"><i></i><i></i></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="week"><div class="day">월<b style="--f:0%">1</b></div><div class="day">화<b style="--f:0%">2</b></div><div class="day">수<b style="--f:45%">3</b></div><div class="day">목<b style="--f:0%">4</b></div><div class="day">금<b style="--f:20%">5</b></div><div class="day">토<b style="--f:100%">6</b></div><div class="day today">오늘<b style="--f:40%">7</b></div></div>
+        <div class="lid">
+          <div class="peek"><svg viewBox="-18 -16 136 158" width="66" height="77" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="card"><div class="av"><img src="/photos/p5.jpg"></div><div><b>민지가 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div><time class="mono">4m</time></div>
+          <div class="st1"></div>
+        </div>
+        <div class="meta"><span class="ck">✓</span><span class="mono">4 / 7</span></div>
+        <div class="grid"><div class="c" style="background:#FBF7EA"><span class="nm">나</span><span class="stamp">✓</span><div class="ph"><img src="/photos/p2.jpg"></div></div><div class="c" style="background:#fff"><span class="nm">민지</span><span class="stamp">✓</span><div class="ph"><img src="/photos/p5.jpg"></div></div><div class="c" style="background:#EEF5FD"><span class="nm">준호</span><div style="margin-bottom:18px"><svg viewBox="0 0 62 28" width="40"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg></div></div><div class="c" style="background:#fff"><span class="nm">서연</span><span class="stamp">✓</span><div class="ph"><img src="/photos/p1.jpg"></div></div><div class="c" style="background:#F2F8EC"><span class="nm">하늘</span><div style="margin-bottom:18px"><svg viewBox="0 0 62 28" width="40"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div></div><div class="c" style="background:#fff"><span class="nm">도윤</span><span class="stamp">✓</span><div class="ph"><img src="/photos/p3.jpg"></div></div><div class="c" style="background:#FDF0F3"><span class="nm">유나</span><div style="margin-bottom:18px"><svg viewBox="0 0 62 28" width="40"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div></div><div class="c empty"><span class="plus">+</span></div><div class="c empty"><span class="plus">+</span></div></div>
+        <div class="tabbar"><i></i><i></i><i class="cam"></i><i></i><i></i></div>
+      </div><h3>S5 · 홈 (얇은 선)</h3><p class="varnote">요일 동그라미가 노랗게 차오르고, 뚜껑 카드 아래 <b>✓ 4 / 7</b>. 아홉 칸은 한 장의 표처럼 1px 선으로 나뉘고, 이름은 칸 위쪽, 올린 칸엔 작은 체크 도장.</p></div>
+    <div class="concept">
+      <div class="phone T">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="hd"><div><div class="date mono" style="color:#999">DECEMBER 07, 2026</div><div class="title">오늘 도시락</div></div><span class="mono" style="font-size:11px;border:1px solid #222;border-radius:999px;padding:2px 9px">🔥 12</span></div>
+        <div class="sheet">
+          <div class="pic"><img src="/photos/p1.jpg"><span class="grade">집밥</span></div>
+          <div class="row"><div class="k mono">DISH</div><div class="v"><span class="ch">계란말이</span><span class="ch">시금치나물</span><span class="ch">불고기</span><span class="ch" style="border-style:dashed;color:#999">+</span></div></div>
+          <div class="row"><div class="k mono">LINE</div><div class="v"><div class="line">계란말이가 도톰한 도시락이에요.</div><div class="mono" style="text-align:right;font-size:10px;color:#bbb;margin-top:2px">16/40</div></div></div>
+          <div class="row"><div class="k mono">WHO</div><div class="v" style="padding:0"><div class="seg3"><span class="on" style="padding:9px 0">모두</span><span style="padding:9px 0">도시락통</span><span style="padding:9px 0">나만</span></div></div></div>
+        </div>
+        <div class="hint mono"><svg viewBox="0 0 60 40" width="40" style="vertical-align:middle"><path d="M56 32C40 34 18 30 8 10M8 10l2 12M8 10l11 4" stroke="#222" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><br>올리면 오늘 뚜껑 1번</div>
+        <div class="go">도시락통에 올리기</div>
+      </div><h3>S6 · 올리기 (얇은 선)</h3><p class="varnote">사진 아래로 <b>DISH · LINE · WHO</b>를 표 한 장에 줄로 나눠 담았어요. 라벨은 고정폭 작은 대문자, 값은 오른쪽. 검은 버튼 하나.</p></div>
+  </div>
+
+
+  <h2>12 · 다듬은 얇은 선</h2>
+  <p class="lead" style="margin:-6px 0 24px">S5·S6을 다듬었어요. 선은 두 단계(진한 1px / 연한 1px)로만, 자리표시 네모를 실제 선 아이콘으로, 빈 공간엔 쓸모 있는 정보만.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone R">
+        <div class="top">
+          <div class="status" style="padding:0"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="date mono">MON · DEC 07 · 🔥 12일째</div>
+          <div class="title">회사 점심팟 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="ib"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></span><span style="position:relative"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg><i></i></span></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="week"><div class="day on">월<b style="--f:0%">1</b></div><div class="day on">화<b style="--f:0%">2</b></div><div class="day on">수<b style="--f:45%">3</b></div><div class="day ">목<b style="--f:100%">4</b></div><div class="day on">금<b style="--f:20%">5</b></div><div class="day ">토<b style="--f:100%">6</b></div><div class="day today">오늘<b style="--f:43%">7</b></div></div>
+        <div class="lid">
+          <div class="peek"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="card"><div class="av"><img src="/photos/p5.jpg"></div><div><b>민지가 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div><time class="mono">4m</time></div>
+          <div class="st1"></div>
+        </div>
+        <div class="meta"><span class="l"><span class="ck">✓</span><span class="mono">4 / 7</span><span style="color:#8d887e">· 3명 아직</span></span><a href="#">한 번에 보기 ›</a></div>
+        <div class="grid"><div class="c" style="background:#FBF7EA"><span class="nm">나</span><div class="ph"><img src="/photos/p2.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#fff"><span class="nm">민지</span><div class="ph"><img src="/photos/p5.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#EEF5FD"><span class="nm">준호</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg></div></div><div class="c" style="background:#fff"><span class="nm">서연</span><div class="ph"><img src="/photos/p1.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#F2F8EC"><span class="nm">하늘</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div><div class="c" style="background:#fff"><span class="nm">도윤</span><div class="ph"><img src="/photos/p3.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#FDF0F3"><span class="nm">유나</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div><div class="c empty"><span class="nm" style="color:#cfcabf">빈자리</span><div class="wait">+</div></div><div class="c empty"><span class="nm" style="color:#cfcabf">빈자리</span><div class="wait">+</div></div></div>
+        <div class="tabbar"><div class="tab on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 11h18M10 6v14M7 3h10"/></svg>도시락통</div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.3-.2 4.4 1 5.2 3.6"/></svg>모두</div><div class="tab cam"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>알림</div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 0 6 7.5 6 11.5 0 3-2.2 4.5-6 4.5s-6-1.5-6-4.5C6 10.5 10.5 3 12 3z"/><path d="M9.5 14.5h5v4h-5z"/></svg>내 도시락</div></div>
+      </div><h3>S7 · 홈</h3><p class="varnote">상단에 공유·알림 아이콘(빨간 점). 요일은 <b>올린 날만 진한 테두리</b>, 안 올린 날은 연하게. 칸 사진을 키우고 체크 도장은 사진 모서리로. 아직인 친구는 눈만, 빈자리는 '빈자리'. 탭바는 선 아이콘 + 이름.</p></div>
+    <div class="concept">
+      <div class="phone R">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="hd"><span class="round"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="mono" style="font-size:11px;color:#8d887e;letter-spacing:.08em">MON · DEC 07</span><span style="width:34px"></span></div>
+        <div class="sheet">
+          <div class="pic"><img src="/photos/p1.jpg"><span class="grade">집밥</span></div>
+          <div class="row"><div class="k mono">DISH</div><div class="v"><span class="ch">계란말이</span><span class="ch">시금치나물</span><span class="ch low">불고기?</span><span class="ch" style="border-style:dashed;color:#a8a39a">+</span></div></div>
+          <div class="row"><div class="k mono">LINE</div><div class="v"><div class="line">계란말이가 도톰한 도시락이에요.<span class="cnt mono">16/40</span></div></div></div>
+          <div class="row"><div class="k mono">WHO</div><div class="v" style="padding:0"><div class="seg3"><span class="on">모두</span><span>도시락통</span><span>나만</span></div></div></div>
+        </div>
+        <div class="ai"><svg viewBox="-18 -16 136 158" width="40" height="46" style="overflow:visible"><defs><clipPath id="sc2"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="3" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc2)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="3"/></svg><div class="bub">시금치랑 고기가 같이 있어서 밸런스 좋아요. 맛있어 보여요.<small class="mono">ONLY ME · 나만 보이는 말</small></div></div>
+        <div class="go">도시락통에 올리기 <em>+뚜껑 1</em></div>
+        <div class="keep">넣어두기</div>
+      </div><h3>S8 · 올리기</h3><p class="varnote">비던 아래쪽에 <b>삼김이 한마디</b>(나만 보이는 AI 반응)를 말풍선으로. 헷갈리는 반찬은 점선 칩 + '?'. 버튼 안에 <b>+뚜껑 1</b> 보상, 그 아래 '넣어두기'.</p></div>
+  </div>
+
+
+  <h2>13 · 홈 = 내 삼김이, 도시락통은 따로</h2>
+  <p class="lead" style="margin:-6px 0 24px">선은 중간 굵기(1.75px)로. 홈은 내 삼김이를 크게 세우고 옷장·뚜껑 열기·도감·기록 버튼을 바로 아래에. 도시락통은 입구 카드(와 탭)로 따로 들어가요.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone H">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="hd">
+          <div><div class="date mono">MON · DEC 07</div><span class="streak mono">🔥 12일째</span></div>
+          <div class="ib"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></span><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg><i></i></span></div>
+        </div>
+        <div class="stage">
+          <div class="bub">오늘 점심은<br>뭐 들고 왔어요?</div>
+          <span class="tag">흰밥</span>
+          <div class="floor"></div>
+          <div class="me"><svg viewBox="-18 -16 136 158" width="150" height="174" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M-8 128c4-12 16-8 22-10 6-8 18-6 24-2 6-6 20-6 26 0 8-4 20-4 24 4 8 0 14 4 14 10z" fill="#9BD08A" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><path d="M0 70 L50 100 L100 70 L100 130 L0 130Z"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="4"/><path d="M22 30c-4-14 10-26 28-26s34 10 30 24c-2 8-14 8-24 6s-28 6-34-4z" fill="#fff" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="54" cy="18" r="9" fill="#FFD25A" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M92 92c-4 0-6 4-4 8l-4 20c0 6 30 6 30 0l-4-20c2-4 0-8-4-8" fill="#FF8A6A" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 92c2-6 10-6 12 0" fill="none" stroke="#1E1E1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="100" cy="98" r="3" fill="#fff"/></svg></div>
+          <div class="bud"><svg viewBox="0 0 80 90" width="40"><g stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"><path d="M40 8c18 0 32 10 32 32s-14 34-32 34S8 62 8 40 22 8 40 8z" fill="#fff"/><circle cx="40" cy="44" r="14" fill="#FFD25A"/><path d="M28 74v10M52 74v10"/></g><circle cx="35" cy="43" r="2.5"/><circle cx="45" cy="43" r="2.5"/></svg></div>
+          <div class="name mono">@dorak_mina<small style="font-family:var(--font)">· 삼김이</small></div>
+        </div>
+        <div class="quick">
+          <div class="q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 112-2"/><path d="M12 7v1.5L3 15h18l-9-6.5"/><path d="M3 15v2h18v-2"/></svg>옷장</div>
+          <div class="q hot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M3 11c0-3 4-5 9-5s9 2 9 5z"/><path d="M12 6V4"/></svg>뚜껑 열기<span class="n">1</span></div>
+          <div class="q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 012 2v13a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v13a2 2 0 012-2h6z"/></svg>도감</div>
+          <div class="q"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>기록</div>
+        </div>
+        <div class="entry">
+          <div class="mini"><i style="background-image:url(/photos/p2.jpg)"></i><i style="background-image:url(/photos/p5.jpg)"></i><i></i><i style="background-image:url(/photos/p1.jpg)"></i><i></i><i style="background-image:url(/photos/p3.jpg)"></i><i></i><i></i><i></i></div>
+          <div><b>회사 점심팟</b><small><span class="dot"></span><span class="mono">minji.k</span> 님이 방금 열었어요 · 4/7</small></div>
+          <span class="go"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="tabbar"><div class="tab on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>홈</div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.3-.2 4.4 1 5.2 3.6"/></svg>모두</div><div class="tab cam"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>알림</div><div class="tab "><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 11h18M10 6v14M7 3h10"/></svg>도시락통</div></div>
+      </div><h3>H1 · 홈 (내 삼김이)</h3><p class="varnote">땡땡이 크림 방에 아이템 입은 삼김이가 크게. 말풍선으로 한마디, 오른쪽 위 밥 종류. 아래 네 버튼 중 <b>뚜껑 열기</b>는 남은 횟수 배지와 함께 노랑으로 강조. 맨 아래 <b>도시락통 입구 카드</b>: 아홉 칸 미니 썸네일 + 새 소식 + 들어가기 버튼.</p></div>
+    <div class="concept"><div class="phone R Md">
+        <div class="top">
+          <span class="bk"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><div class="status" style="padding:0"><span>12:10</span><span>●●● ▮</span></div>
+          <div class="date mono">MON · DEC 07 · 🔥 12일째</div>
+          <div class="title">회사 점심팟 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+          <div class="ib"><span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></span><span style="position:relative"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg><i></i></span></div>
+          <div class="scallop"></div>
+        </div>
+        <div class="week"><div class="day on">월<b style="--f:0%">1</b></div><div class="day on">화<b style="--f:0%">2</b></div><div class="day on">수<b style="--f:45%">3</b></div><div class="day ">목<b style="--f:100%">4</b></div><div class="day on">금<b style="--f:20%">5</b></div><div class="day ">토<b style="--f:100%">6</b></div><div class="day today">오늘<b style="--f:43%">7</b></div></div>
+        <div class="lid">
+          <div class="peek"><svg viewBox="-18 -16 136 158" width="62" height="72" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><path d="M0 0H100V130H0Z M26 64a24 13 0 1 0 48 0a24 13 0 1 0 -48 0Z" fill-rule="evenodd"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="4"/></svg></div><div class="hands"><i></i><i></i></div>
+          <div class="card"><div class="av"><img src="/photos/p5.jpg"></div><div><b><span class="mono">minji.k</span> 님이 뚜껑을 열었어요</b><small>김밥 단면이 고운 도시락이에요.</small></div><time class="mono">4m</time></div>
+          <div class="st1"></div>
+        </div>
+        <div class="meta"><span class="l"><span class="ck">✓</span><span class="mono">4 / 7</span><span style="color:#8d887e">· 3명 아직</span></span><a href="#">한 번에 보기 ›</a></div>
+        <div class="grid"><div class="c" style="background:#FBF7EA"><span class="nm">나</span><div class="ph"><img src="/photos/p2.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#fff"><span class="nm mono">minji.k</span><div class="ph"><img src="/photos/p5.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#EEF5FD"><span class="nm mono">junho_</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><circle cx="22" cy="14" r="4"/><circle cx="40" cy="14" r="4"/></svg></div></div><div class="c" style="background:#fff"><span class="nm mono">sy.lunch</span><div class="ph"><img src="/photos/p1.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#F2F8EC"><span class="nm mono">haneul</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><path d="M16 12q6 6 12 0M34 12q6 6 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div><div class="c" style="background:#fff"><span class="nm mono">doyun99</span><div class="ph"><img src="/photos/p3.jpg"><span class="stamp">✓</span></div></div><div class="c" style="background:#FDF0F3"><span class="nm mono">yuna.b</span><div class="wait"><svg viewBox="0 0 62 28" width="38"><path d="M16 16q6-7 12 0M34 16q6-7 12 0" stroke="#1E1E1E" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div></div><div class="c empty"><span class="nm" style="color:#cfcabf">빈자리</span><div class="wait">+</div></div><div class="c empty"><span class="nm" style="color:#cfcabf">빈자리</span><div class="wait">+</div></div></div><div class="tabbar"><div class="tab "><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>홈</div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><circle cx="16.5" cy="10" r="2.5"/><path d="M3.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M15 15c2.3-.2 4.4 1 5.2 3.6"/></svg>모두</div><div class="tab cam"><span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span></div><div class="tab"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 004 0"/></svg>알림</div><div class="tab on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 11h18M10 6v14M7 3h10"/></svg>도시락통</div></div>
+      </div><h3>H2 · 도시락통 (들어간 화면)</h3><p class="varnote">S7 도시락통을 그대로 옮기고 선만 중간 굵기로. 왼쪽 위 뒤로 가기, 탭바에선 '도시락통' 탭이 켜져요.</p></div>    <div class="concept">
+      <div class="phone N">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <h4>여기선 뭐라고<br><b>불러줄까요?</b></h4>
+        <div class="sub">친구들이 도시락통에서 보는 이름이에요.<br>영어로 정해요.</div>
+        <div class="preview"><svg viewBox="-18 -16 136 158" width="96" height="112" style="overflow:visible"><defs><clipPath id="sc1"><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z"/></clipPath></defs><path d="M38 120v12M62 120v12" stroke="#1E1E1E" stroke-width="4" stroke-linecap="round"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="#fff"/><g clip-path="url(#sc1)" fill="#1E1E1E"><rect x="30" y="82" width="40" height="40"/></g><circle cx="41" cy="64" r="4" fill="#1E1E1E"/><circle cx="59" cy="64" r="4" fill="#1E1E1E"/><path d="M50 8 C60 8 96 70 96 96 C96 116 82 120 50 120 C18 120 4 116 4 96 C4 70 40 8 50 8Z" fill="none" stroke="#1E1E1E" stroke-width="4"/></svg><br><span class="badge mono">@dorak_mina</span></div>
+        <div class="field"><span class="at mono">@</span><span class="val mono">dorak_mina</span><span class="caret"></span><span class="ok">✓</span></div>
+        <div class="msg">쓸 수 있어요</div>
+        <div class="rule mono">a-z · 0-9 · _ . · 3~20자</div>
+        <div class="sugg mono"><span>@mina.lunch</span><span>@kimbap_mina</span><span>@mina_dosirak</span></div>
+        <div class="cta">이 이름으로 할게요</div>
+      </div><h3>H0 · 처음: 아이디 정하기</h3><p class="varnote">로그인 바로 다음 단계. 인스타처럼 <b>@영문 아이디</b>(소문자·숫자·_·., 3~20자). 입력하면 바로 '쓸 수 있어요' 확인, 못 쓰면 추천 아이디 칩. 위에 삼김이 이름표로 미리보기. 나중에 '내 도시락 → 설정'에서 바꿀 수 있게.</p></div>
+
+  </div>
+
+
+  <h2>14 · 찰리와 걷기 결 (픽셀 그대로, 엄청 단순)</h2>
+  <p class="lead" style="margin:-6px 0 24px">하얀 화면에 픽셀 삼김이 하나 크게, 숫자는 도트 고정폭, 진행은 [■■■   ] 대괄호 막대, 한 줄 상태 문장. 상자·그림자 없이 버튼만 테두리 알약. 지금 있는 픽셀 에셋을 그대로 쓸 수 있어요.</p>
+  <div class="concepts">
+    <div class="concept">
+      <div class="phone C2">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="hud mono"><span><svg viewBox="0 0 12 12" width="26" height="26" shape-rendering="crispEdges"><rect x="2" y="5" width="8" height="1" fill="#111"/><rect x="1" y="6" width="10" height="1" fill="#111"/><rect x="1" y="7" width="1" height="4" fill="#111"/><rect x="10" y="7" width="1" height="4" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="2" y="7" width="8" height="3" fill="#FFD25A"/><rect x="5" y="3" width="2" height="2" fill="#111"/></svg>1</span><span><svg viewBox="0 0 12 12" width="26" height="26" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#111"/><rect x="1" y="3" width="1" height="7" fill="#111"/><rect x="10" y="3" width="1" height="7" fill="#111"/><rect x="1" y="9" width="10" height="1" fill="#111"/><rect x="2" y="4" width="1" height="1" fill="#111"/><rect x="3" y="5" width="1" height="1" fill="#111"/><rect x="4" y="6" width="1" height="1" fill="#111"/><rect x="5" y="7" width="2" height="1" fill="#111"/><rect x="7" y="6" width="1" height="1" fill="#111"/><rect x="8" y="5" width="1" height="1" fill="#111"/><rect x="9" y="4" width="1" height="1" fill="#111"/></svg>0</span></div>
+        <div class="count mono">3<em> / 5 lunches</em><span class="q">?</span></div>
+        <div class="bar mono">[<b style="width:58%"></b><span style="flex:1"></span>]</div>
+        <div class="stage"><span class="sk" style="width:208px;height:208px"><img src="/samkim_assets/item_seat_2_back.png"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"><img src="/samkim_assets/item_hat_1_front.png"><img src="/samkim_assets/item_bag_1_front.png"></span></div>
+        <div class="line mono">Samkim is hungry.</div>
+        <div class="pills"><span class="pill"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#111"/><rect x="7" y="2" width="1" height="1" fill="#111"/><rect x="6" y="3" width="1" height="1" fill="#111"/><rect x="5" y="4" width="2" height="1" fill="#111"/><rect x="4" y="5" width="1" height="1" fill="#111"/><rect x="7" y="5" width="1" height="1" fill="#111"/><rect x="3" y="6" width="1" height="1" fill="#111"/><rect x="8" y="6" width="1" height="1" fill="#111"/><rect x="2" y="7" width="1" height="1" fill="#111"/><rect x="9" y="7" width="1" height="1" fill="#111"/><rect x="1" y="8" width="10" height="1" fill="#111"/></svg> 옷장</span><span class="pill hot"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="2" y="5" width="8" height="1" fill="#111"/><rect x="1" y="6" width="10" height="1" fill="#111"/><rect x="1" y="7" width="1" height="4" fill="#111"/><rect x="10" y="7" width="1" height="4" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="2" y="7" width="8" height="3" fill="#FFD25A"/><rect x="5" y="3" width="2" height="2" fill="#111"/></svg> 뚜껑 열기</span><span class="pill"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#111"/><rect x="1" y="3" width="1" height="8" fill="#111"/><rect x="10" y="3" width="1" height="8" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="1" y="6" width="10" height="1" fill="#111"/><rect x="5" y="3" width="1" height="8" fill="#111"/><rect x="2" y="4" width="3" height="2" fill="#FFD25A"/><rect x="6" y="7" width="4" height="3" fill="#7BC08A"/></svg> 도시락통</span></div>
+        <div class="tabbar"><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#111"/><rect x="4" y="2" width="1" height="1" fill="#111"/><rect x="7" y="2" width="1" height="1" fill="#111"/><rect x="3" y="3" width="1" height="1" fill="#111"/><rect x="8" y="3" width="1" height="1" fill="#111"/><rect x="2" y="4" width="1" height="1" fill="#111"/><rect x="9" y="4" width="1" height="1" fill="#111"/><rect x="3" y="5" width="1" height="6" fill="#111"/><rect x="8" y="5" width="1" height="6" fill="#111"/><rect x="3" y="10" width="6" height="1" fill="#111"/><rect x="5" y="7" width="2" height="3" fill="#FFD25A"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#9a958b"/><rect x="1" y="3" width="1" height="8" fill="#9a958b"/><rect x="10" y="3" width="1" height="8" fill="#9a958b"/><rect x="1" y="10" width="10" height="1" fill="#9a958b"/><rect x="1" y="6" width="10" height="1" fill="#9a958b"/><rect x="5" y="3" width="1" height="8" fill="#9a958b"/><rect x="2" y="4" width="3" height="2" fill="#FFE7A6"/><rect x="6" y="7" width="4" height="3" fill="#FFE7A6"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="1" y="4" width="10" height="1" fill="#9a958b"/><rect x="1" y="4" width="1" height="7" fill="#9a958b"/><rect x="10" y="4" width="1" height="7" fill="#9a958b"/><rect x="1" y="10" width="10" height="1" fill="#9a958b"/><rect x="4" y="2" width="4" height="2" fill="#9a958b"/><rect x="5" y="6" width="2" height="1" fill="#9a958b"/><rect x="4" y="7" width="1" height="2" fill="#9a958b"/><rect x="7" y="7" width="1" height="2" fill="#9a958b"/><rect x="5" y="9" width="2" height="1" fill="#9a958b"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#9a958b"/><rect x="4" y="2" width="1" height="2" fill="#9a958b"/><rect x="7" y="2" width="1" height="2" fill="#9a958b"/><rect x="3" y="4" width="1" height="3" fill="#9a958b"/><rect x="8" y="4" width="1" height="3" fill="#9a958b"/><rect x="2" y="7" width="1" height="3" fill="#9a958b"/><rect x="9" y="7" width="1" height="3" fill="#9a958b"/><rect x="2" y="10" width="8" height="1" fill="#9a958b"/><rect x="4" y="8" width="4" height="2" fill="#9a958b"/><rect x="5" y="5" width="1" height="1" fill="#9a958b"/><rect x="7" y="5" width="1" height="1" fill="#9a958b"/></svg></span></div>
+      </div><h3>C1 · 홈</h3><p class="varnote">왼쪽 위 <b>남은 뚜껑</b>, 오른쪽 위 <b>알림 편지</b>. 이번 주 도시락 <b>3 / 5</b>와 대괄호 막대. 아이템 입은 삼김이(매실 꼭지·보자기·상추 방석)가 화면 가운데 크게, 아래 한 줄 'Samkim is hungry.'(상태에 따라 바뀜). 알약 버튼 <b>옷장 · 뚜껑 열기 · 도시락통</b>.</p></div>
+    <div class="concept">
+      <div class="phone C2">
+        <div class="status"><span>12:10</span><span>●●● ▮</span></div>
+        <div class="top"><span class="sq">←</span><span style="display:flex;gap:6px"><span class="sq2">☆</span><span class="sq2">✎ 관리</span></span></div>
+        <div class="bname">회사 점심팟</div>
+        <div class="bsub mono"><svg viewBox="0 0 12 12" width="22" height="22" shape-rendering="crispEdges"><rect x="2" y="5" width="8" height="1" fill="#111"/><rect x="1" y="6" width="10" height="1" fill="#111"/><rect x="1" y="7" width="1" height="4" fill="#111"/><rect x="10" y="7" width="1" height="4" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="2" y="7" width="8" height="3" fill="#FFD25A"/><rect x="5" y="3" width="2" height="2" fill="#111"/></svg>4 / 7</div>
+        <div class="fr"><div class="f"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/item_seat_2_back.png"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_happy.png"><img src="/samkim_assets/item_hat_2_front.png"></span><span class="ph"><img src="/photos/p2.jpg"></span></div><div class="h mono">@dorak_mina</div><div class="n mono">🔥12일</div><span class="d mono">12:10</span></div><div class="f"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/body_brown.png"><img src="/samkim_assets/face_nyam.png"><img src="/samkim_assets/item_face_1_front.png"></span><span class="ph"><img src="/photos/p5.jpg"></span></div><div class="h mono">@minji.k</div><div class="n mono">🔥8일</div><span class="d mono">12:06</span></div><div class="f wait"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/body_black.png"><img src="/samkim_assets/face_default.png"><img src="/samkim_assets/item_hat_1_front.png"><img src="/samkim_assets/item_bag_2_front.png"></span></div><div class="h mono">@junho_</div><div class="n mono">🔥3일</div><span class="d mono">아직</span></div><div class="f"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/item_seat_3_back.png"><img src="/samkim_assets/body_mixed.png"><img src="/samkim_assets/face_wow.png"><img src="/samkim_assets/item_hat_3_front.png"></span><span class="ph"><img src="/photos/p1.jpg"></span></div><div class="h mono">@sy.lunch</div><div class="n mono">🔥21일</div><span class="d mono">11:58</span></div><div class="f wait"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/body_white.png"><img src="/samkim_assets/face_calm.png"><img src="/samkim_assets/item_bag_3_front.png"></span></div><div class="h mono">@haneul</div><div class="n mono">🔥1일</div><span class="d mono">아직</span></div><div class="f"><div class="img"><span class="sk" style="width:84px;height:84px"><img src="/samkim_assets/body_brown.png"><img src="/samkim_assets/face_happy.png"><img src="/samkim_assets/item_face_3_front.png"><img src="/samkim_assets/item_hat_1_front.png"></span><span class="ph"><img src="/photos/p3.jpg"></span></div><div class="h mono">@doyun99</div><div class="n mono">🔥5일</div><span class="d mono">12:20</span></div></div>
+        <div class="pills" style="bottom:92px"><span class="pill"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="1" y="4" width="10" height="1" fill="#111"/><rect x="1" y="4" width="1" height="7" fill="#111"/><rect x="10" y="4" width="1" height="7" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="4" y="2" width="4" height="2" fill="#111"/><rect x="5" y="6" width="2" height="1" fill="#111"/><rect x="4" y="7" width="1" height="2" fill="#111"/><rect x="7" y="7" width="1" height="2" fill="#111"/><rect x="5" y="9" width="2" height="1" fill="#111"/></svg> 올리기</span><span class="pill"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#111"/><rect x="1" y="3" width="1" height="8" fill="#111"/><rect x="10" y="3" width="1" height="8" fill="#111"/><rect x="1" y="10" width="10" height="1" fill="#111"/><rect x="1" y="6" width="10" height="1" fill="#111"/><rect x="5" y="3" width="1" height="8" fill="#111"/><rect x="2" y="4" width="3" height="2" fill="#FFD25A"/><rect x="6" y="7" width="4" height="3" fill="#7BC08A"/></svg> 바꾸기</span><span class="pill"><svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#111"/><rect x="1" y="3" width="1" height="7" fill="#111"/><rect x="10" y="3" width="1" height="7" fill="#111"/><rect x="1" y="9" width="10" height="1" fill="#111"/><rect x="2" y="4" width="1" height="1" fill="#111"/><rect x="3" y="5" width="1" height="1" fill="#111"/><rect x="4" y="6" width="1" height="1" fill="#111"/><rect x="5" y="7" width="2" height="1" fill="#111"/><rect x="7" y="6" width="1" height="1" fill="#111"/><rect x="8" y="5" width="1" height="1" fill="#111"/><rect x="9" y="4" width="1" height="1" fill="#111"/></svg> 초대하기</span></div>
+        <div class="tabbar"><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#111"/><rect x="4" y="2" width="1" height="1" fill="#111"/><rect x="7" y="2" width="1" height="1" fill="#111"/><rect x="3" y="3" width="1" height="1" fill="#111"/><rect x="8" y="3" width="1" height="1" fill="#111"/><rect x="2" y="4" width="1" height="1" fill="#111"/><rect x="9" y="4" width="1" height="1" fill="#111"/><rect x="3" y="5" width="1" height="6" fill="#111"/><rect x="8" y="5" width="1" height="6" fill="#111"/><rect x="3" y="10" width="6" height="1" fill="#111"/><rect x="5" y="7" width="2" height="3" fill="#FFD25A"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="1" fill="#9a958b"/><rect x="1" y="3" width="1" height="8" fill="#9a958b"/><rect x="10" y="3" width="1" height="8" fill="#9a958b"/><rect x="1" y="10" width="10" height="1" fill="#9a958b"/><rect x="1" y="6" width="10" height="1" fill="#9a958b"/><rect x="5" y="3" width="1" height="8" fill="#9a958b"/><rect x="2" y="4" width="3" height="2" fill="#FFE7A6"/><rect x="6" y="7" width="4" height="3" fill="#FFE7A6"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="1" y="4" width="10" height="1" fill="#9a958b"/><rect x="1" y="4" width="1" height="7" fill="#9a958b"/><rect x="10" y="4" width="1" height="7" fill="#9a958b"/><rect x="1" y="10" width="10" height="1" fill="#9a958b"/><rect x="4" y="2" width="4" height="2" fill="#9a958b"/><rect x="5" y="6" width="2" height="1" fill="#9a958b"/><rect x="4" y="7" width="1" height="2" fill="#9a958b"/><rect x="7" y="7" width="1" height="2" fill="#9a958b"/><rect x="5" y="9" width="2" height="1" fill="#9a958b"/></svg></span><span><svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#9a958b"/><rect x="4" y="2" width="1" height="2" fill="#9a958b"/><rect x="7" y="2" width="1" height="2" fill="#9a958b"/><rect x="3" y="4" width="1" height="3" fill="#9a958b"/><rect x="8" y="4" width="1" height="3" fill="#9a958b"/><rect x="2" y="7" width="1" height="3" fill="#9a958b"/><rect x="9" y="7" width="1" height="3" fill="#9a958b"/><rect x="2" y="10" width="8" height="1" fill="#9a958b"/><rect x="4" y="8" width="4" height="2" fill="#9a958b"/><rect x="5" y="5" width="1" height="1" fill="#9a958b"/><rect x="7" y="5" width="1" height="1" fill="#9a958b"/></svg></span></div>
+      </div><h3>C2 · 도시락통</h3><p class="varnote">찰리 친구 목록처럼 칸 대신 <b>친구들 삼김이가 서 있는 그리드</b>. 각자 입은 아이템이 보이고, 오늘 올린 친구는 옆에 사진 쪽지, 아직인 친구는 흐리게. 아래는 @아이디 · 연속 기록 · 올린 시각.</p></div>
+  </div>
+
+  <div class="note">
+    <b>최신 (14):</b> 찰리 결로 가면 C1 홈 + C2 도시락통 — 픽셀 에셋을 그대로 살리는 가장 단순한 길.  처음엔 H0에서 @영문 아이디 정하기 → 칸·알림·카드엔 아이디로 표시. 홈은 H1(내 삼김이 + 옷장·뚜껑·도감·기록 + 도시락통 입구), 도시락통은 H2로 분리. 선은 중간 굵기.<br><b>12:</b> S7 홈 + S8 올리기가 지금까지 정리된 최종 후보.<br><b>11:</b> S3·S4의 구성을 S5·S6처럼 얇은 선으로 정리. 바깥 포인트(노란 물결·빼꼼)만 굵게 남기고 안쪽은 1px.<br><b>10:</b> 홈은 S3(M2 뼈대 + 퍼즐 다이어리 디테일), 올리기 화면은 S4. 삼김이는 낙서·눈만, 꾸밈은 전부 아이템(09-1).<br><b>09:</b> 홈은 S1처럼 비우고, 김 옷·반찬 친구는 새 슬롯으로, 모자·얼굴·가방·자리·무늬는 있던 슬롯을 낙서로 다시 그리기.<br><b>추천 (08 기준):</b> 기본 홈은 M1, 새 도시락이 도착한 순간엔 M2의 뚜껑 카드를 M1 위에 잠깐 띄우기. M3의 낙서 삼김이·김 옷은 꾸미기 화면과 온보딩에. <br><b>이전 추천:</b> D의 뼈대(굵은 선·하드 섀도·주간 동그라미)에 A의 크림 톤과 삼김이 무대를 얹기. B의 '빼꼼 카드'는 새 도시락이 올라왔을 때만 뜨는 순간 연출로.
+    <ul>
+      <li>D는 아홉 칸·연속 기록·주간 기록 같은 도락 규칙을 그대로 보여주는 구조라 기능과 제일 잘 맞아요.</li><li>A는 토큰(크림·노랑)과 구조를 거의 그대로 써서 오늘 바로 옮길 수 있어요.</li>
+      <li>C의 눈 스티커는 '아직 안 올린 칸'에만 따로 가져와도 좋아요.</li>
+      <li>클레이 삼김이는 그리려면 3D/일러스트 작업이 필요해서, 앱 안은 픽셀을 유지하는 걸 권해요.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- 프로토타입(왼쪽) + 디자인 가이드(오른쪽)를 한 화면에 나란히. 주소: /split.html
+     가이드의 '화면 바로가기'를 누르면 왼쪽 프로토타입이 그 화면으로 바뀜 (같은 BroadcastChannel)
+     가운데 막대를 끌면 폭 조절. 오른쪽 위 버튼: 가이드 / 캐릭터 소품 / 도락이 한 장 -->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>도락 · 프로토타입 + 가이드</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #EFEBE2; font: 13px/1.4 "Pretendard", system-ui, sans-serif; color: #4A3626; }
+  .wrap { display: flex; height: 100vh; }
+  .pane { position: relative; height: 100%; min-width: 280px; display: flex; flex-direction: column; }
+  .pane.left { flex: 0 0 52%; }
+  .pane.right { flex: 1 1 auto; }
+  .bar { flex: none; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; background: #fff; border-bottom: 1px solid #E5DED2; }
+  .bar b { font-weight: 800; margin-right: auto; }
+  .bar button { border: 1px solid #E5DED2; background: #fff; border-radius: 999px; padding: 3px 10px; font: inherit; color: inherit; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #4A3626; color: #fff; border-color: #4A3626; }
+  iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  .grip { flex: none; width: 8px; cursor: col-resize; background: #E5DED2; }
+  .grip:hover, .grip.on { background: #FFD84D; }
+  .wrap.drag iframe { pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <section class="pane left" id="left">
+    <div class="bar"><b>프로토타입</b><button type="button" id="home">홈</button><button type="button" id="reload">새로고침</button></div>
+    <iframe id="proto" src="./#/home" title="프로토타입"></iframe>
+  </section>
+  <div class="grip" id="grip" role="separator" aria-orientation="vertical" aria-label="폭 조절"></div>
+  <section class="pane right">
+    <div class="bar"><b>디자인 가이드</b>
+      <button type="button" data-g="./guide.html" aria-pressed="true">가이드</button>
+      <button type="button" data-g="./guide.html#items">캐릭터 소품</button>
+      <button type="button" data-g="./guide.html?sheet=doraki">도락이 한 장</button>
+    </div>
+    <iframe id="guide" src="./guide.html" title="디자인 가이드"></iframe>
+  </section>
+</div>
+<script>
+  const proto = document.getElementById('proto'), guide = document.getElementById('guide')
+  document.getElementById('home').onclick = () => { proto.contentWindow.location.hash = '#/home' }
+  document.getElementById('reload').onclick = () => proto.contentWindow.location.reload()
+  document.querySelectorAll('[data-g]').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('[data-g]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    guide.src = b.dataset.g
+  })
+  // 가운데 막대 끌어서 폭 조절
+  const wrap = document.getElementById('wrap'), left = document.getElementById('left'), grip = document.getElementById('grip')
+  grip.onpointerdown = (e) => {
+    grip.setPointerCapture(e.pointerId); wrap.classList.add('drag'); grip.classList.add('on')
+    grip.onpointermove = (m) => { left.style.flexBasis = Math.min(Math.max(m.clientX, 280), innerWidth - 280) + 'px' }
+    grip.onpointerup = () => { grip.onpointermove = null; wrap.classList.remove('drag'); grip.classList.remove('on') }
+  }
+</script>
+</body>
+</html>
