@@ -1,0 +1,1 @@
+import{Bt as e,Lt as t,s as n,zt as r}from"./paper-B8eU0Rcx.js";import{t as i}from"./DorakiSheet-B4dpmwUi.js";var a=e(r(),1),o=t(),s=n();(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:(0,s.jsx)(i,{})}));
