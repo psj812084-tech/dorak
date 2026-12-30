@@ -1,0 +1,1 @@
+import{in as e,o as t,rn as n,tn as r}from"./Samkim-B-0-4ElN.js";import{t as i}from"./DorakiSheet-4Xy7ZMWR.js";var a=e(n(),1),o=r(),s=t();(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:(0,s.jsx)(i,{})}));
